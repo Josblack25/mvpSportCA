@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MERCADO SPORT | Specialized S-Works Tarmac SL7</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9fb",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#81848b",
+                        "on-tertiary-fixed": "#191c22",
+                        "surface": "#f8f9fb",
+                        "on-secondary-container": "#576a00",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#caf300",
+                        "on-surface-variant": "#45474b",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container-highest": "#e1e2e4",
+                        "surface-dim": "#d9dadc",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f0f1f3",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#171e00",
+                        "primary-fixed": "#e2e2e8",
+                        "tertiary-container": "#191c22",
+                        "primary-container": "#1a1c20",
+                        "primary": "#000000",
+                        "secondary": "#536600",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-primary-container": "#838389",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c6c6cc",
+                        "secondary-fixed-dim": "#b0d500",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "surface-variant": "#e1e2e4",
+                        "tertiary-fixed": "#e1e2ea",
+                        "background": "#f8f9fb",
+                        "surface-container": "#edeef0",
+                        "outline-variant": "#c6c6cb",
+                        "outline": "#76777b",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "secondary-container": "#c7ef00",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed-variant": "#45474b",
+                        "surface-tint": "#5d5e63"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-md": "16px",
+                        "stack-sm": "4px",
+                        "margin-desktop": "48px",
+                        "base": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "label-technical": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .active-thumb {
+            border: 2px solid #000000;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md">
+    <!-- TopNavBar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+        <nav class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+            <div class="font-headline-sm text-headline-sm font-black tracking-tighter text-primary">MERCADO SPORT</div>
+            <div class="hidden md:flex gap-gutter items-center">
+                <a class="font-cta text-cta uppercase tracking-widest text-primary border-b-2 border-secondary"
+                    href="#">Ciclismo</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Golf</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Outdoor</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Raquetas</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Náutica</a>
+            </div>
+            <div class="flex gap-stack-md items-center">
+                <span
+                    class="material-symbols-outlined text-primary cursor-pointer scale-100 active:scale-95 transition-transform"
+                    data-icon="shopping_cart">shopping_cart</span>
+                <span
+                    class="material-symbols-outlined text-primary cursor-pointer scale-100 active:scale-95 transition-transform"
+                    data-icon="account_circle">account_circle</span>
+            </div>
+        </nav>
+    </header>
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+        <!-- Breadcrumbs -->
+        <nav
+            class="flex items-center gap-2 mb-stack-lg font-label-technical text-label-technical text-on-surface-variant uppercase">
+            <a class="hover:text-primary" href="#">Inicio</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a class="hover:text-primary" href="#">Ciclismo</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="text-primary font-bold">Carretera Premium</span>
+        </nav>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <!-- Left Column: Gallery & Details -->
+            <div class="lg:col-span-8 flex flex-col gap-stack-lg">
+                <!-- Image Gallery -->
+                <section class="flex flex-col gap-4">
+                    <div
+                        class="relative aspect-[4/3] bg-surface-container-high overflow-hidden border border-outline-variant rounded-lg group">
+                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            data-alt="A high-performance specialized carbon road bike positioned in a minimalist studio setting. The lighting is crisp and professional, highlighting the matte finish of the carbon fiber frame and the precision of the electronic derailleur. The overall aesthetic is elite and technical, using a monochrome palette with sharp contrast between the deep graphite of the bike and the soft grey background."
+                            id="main-product-image"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLAS7ZZinqjETNi_mPKrg1X7w4L6aeIwjt_7KM8lOUsOH_iaREG1aoEsFWY1SWFBFe7KuVmQDpjmZO88oNFpnsbn90eUVIlIK4T2sHXPjxoEbvJHg1Xo9nAiXWnyRrqzaljR368rlhI-aUH_hYJ7P50gRpohq3ZpXF8rgxgRgZbQFf2hX4iqllttMy0GtpYN6y3d318hDN_gwSm10-osgrpePQ6xhSjQ5BnhX7DeCn250APH7DFelRJXS2S6-sTWEVcQx5JAOoG6U" />
+                        <div
+                            class="absolute top-4 left-4 bg-primary text-on-primary font-label-technical px-3 py-1 rounded-sm uppercase tracking-tighter">
+                            Edición Limitada
+                        </div>
+                    </div>
+                    <div class="flex gap-4 overflow-x-auto hide-scrollbar">
+                        <button
+                            class="flex-shrink-0 w-24 h-24 border border-outline-variant rounded-sm overflow-hidden active-thumb"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&amp;fit=crop&amp;q=80&amp;w=2070')">
+                            <img class="w-full h-full object-cover"
+                                data-alt="Close up of a premium carbon fiber bike frame showing the weave pattern in a high-key studio environment."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsICRqr7k_DBEzKdJavCnICQH1X8aTIkIpZXJVa6a-Ltjs1tCB6cylY858BxsZDvZBHIA1DrPapRcOlnvM_evrpNI6sscYbHqGTOQDwr-NbCf9AYTsGKiLO2PpK5BdEW4cS3TFxC_JjzBxYT_dpVnptTycVBOigwoGh7VvCoCXFv94L9T0K4l8LQggR-yfbubYcG94r0xxXctrGaBq7V5A4i4UPpbjsEProkhVkDyWHndtluZMxnfazamoHNaJeQn7AGhQRj6ae98" />
+                        </button>
+                        <button class="flex-shrink-0 w-24 h-24 border border-outline-variant rounded-sm overflow-hidden"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1532298229144-0ee0c57515ec?auto=format&amp;fit=crop&amp;q=80&amp;w=2070')">
+                            <img class="w-full h-full object-cover"
+                                data-alt="Technical detail of a bike's gear system and carbon fiber crankset with professional studio lighting."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzuKswJr2Or4RgdTDy2nQTcGnwhMydFOUJMmuZtxlv7Oz9ekVsaySTKDRqRgUtM-bvpzNY9COy142fnYMNC5lFja4UAdCshIiUpZLLoD2PSgG0S7tdYSBNXbYTns3AXEVhhsDs98LohRSEkTnmCGfYcZ4f-TK-YASEhOXVhLBOZfklGWM_rNy35Y0gi0CT6VxTAvmkdDNJGrKVpYK5DJAToIt7QKS6r5RvXrkZEEP0x70J9ldThPRD6BLcBUoKuIPyDLr3Qv5_JOg" />
+                        </button>
+                        <button class="flex-shrink-0 w-24 h-24 border border-outline-variant rounded-sm overflow-hidden"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&amp;fit=crop&amp;q=80&amp;w=2070')">
+                            <img class="w-full h-full object-cover"
+                                data-alt="The aerodynamic handlebars of a professional carbon road bike showcasing integrated cabling and sleek design."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNq56BghBDupQA3fck9PoCbB7DTQrxyLI-DgHZA-n91z9D-yTNzy6fr7nLG5bMHppcupEx_EzF7VR9VHn58TlBwibdIeniDd1xKE7nISDoO5Alnkkvrb1jEmqNttnxFCJ01wCoXMg-pdK7nXgfqCdXJvz_vWoHrWWzYJ8OtALwNFjSgIkCF7SqKqehP3aSKTjVcmO_E9sW_WbamVHEyJ8_uwVAt9HP3WomU4hDpZIWZy4s--g6PhzUSNpQz4b73QRajuRmLfUXXlw" />
+                        </button>
+                        <button class="flex-shrink-0 w-24 h-24 border border-outline-variant rounded-sm overflow-hidden"
+                            onclick="changeImage(this, 'https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&amp;fit=crop&amp;q=80&amp;w=2070')">
+                            <img class="w-full h-full object-cover"
+                                data-alt="Side profile view of carbon fiber wheels on a premium road bike, highlighting the high-fidelity material texture."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsCMA4IQof9D-iutqwDJ80X5bOJwVR9ctbVJZOa2XGpXXZ0NrIvBKXaBE0m8KH9drIv2w4-LBreA0tfuifqwoXIptJ7ke_JmyemrdNTC0vctq89DFkshjugkU66iSB2L8ti1eCI17MjbUTdKHg9Bbn5f1SwEcAwXEFSafT4bQazMW2iuaOSlFWq_Dn87ZunPUCx2AqCPKO6pWoQ5fw4x_dUQdyVsXrUUhBU3rsj9hHvwb7pUOkeDLTLJ4eRLlv6KI5FKjpuad0O_o" />
+                        </button>
+                    </div>
+                </section>
+                <!-- Certification Banner -->
+                <section
+                    class="bg-primary text-on-primary p-gutter rounded-lg flex flex-col md:flex-row items-center gap-gutter border-l-8 border-secondary">
+                    <div class="flex-shrink-0 bg-secondary-container p-4 rounded-full">
+                        <span class="material-symbols-outlined text-on-secondary-container text-4xl"
+                            data-icon="verified" data-weight="fill">verified</span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-sm text-headline-sm mb-1 uppercase">Certificado por Mercado Sport</h3>
+                        <p class="font-body-md opacity-80">Este equipo ha superado una inspección técnica de 45 puntos
+                            realizada por ingenieros certificados. Garantizamos la integridad estructural del carbono y
+                            el rendimiento óptimo de la transmisión electrónica.</p>
+                    </div>
+                </section>
+                <!-- Product Specifications Grid -->
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <div class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-lg">
+                        <h4
+                            class="font-label-technical text-label-technical text-on-surface-variant uppercase mb-4 tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary" data-icon="list_alt">list_alt</span>
+                            Especificaciones Técnicas
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between border-b border-outline-variant pb-2">
+                                <span class="text-on-surface-variant">Número de Serie</span>
+                                <span class="font-label-technical text-primary">MS-77X-992-CARB</span>
+                            </div>
+                            <div class="flex justify-between border-b border-outline-variant pb-2">
+                                <span class="text-on-surface-variant">Cuadro</span>
+                                <span class="font-label-technical text-primary uppercase">Carbono FACT 12r</span>
+                            </div>
+                            <div class="flex justify-between border-b border-outline-variant pb-2">
+                                <span class="text-on-surface-variant">Transmisión</span>
+                                <span class="font-label-technical text-primary uppercase">Shimano Dura-Ace Di2</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-on-surface-variant">Peso Total</span>
+                                <span class="font-label-technical text-primary">6.7 kg</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-lg">
+                        <h4
+                            class="font-label-technical text-label-technical text-on-surface-variant uppercase mb-4 tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary"
+                                data-icon="inventory_2">inventory_2</span> Historial y Accesorios
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between border-b border-outline-variant pb-2">
+                                <span class="text-on-surface-variant">Mantenimiento</span>
+                                <span class="font-label-technical text-secondary uppercase">Al día (Oficial)</span>
+                            </div>
+                            <div class="flex justify-between border-b border-outline-variant pb-2">
+                                <span class="text-on-surface-variant">Caja Original</span>
+                                <span class="font-label-technical text-primary uppercase">Sí, Incluida</span>
+                            </div>
+                            <div class="flex justify-between border-b border-outline-variant pb-2">
+                                <span class="text-on-surface-variant">Accesorios</span>
+                                <span class="font-label-technical text-primary text-right">Potenciómetro, Cargador
+                                    Di2</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-on-surface-variant">Garantía</span>
+                                <span class="font-label-technical text-primary uppercase">12 Meses Elite</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Condition Section -->
+                <section class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-lg">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h3 class="font-headline-md text-headline-md uppercase">Estado del Equipo</h3>
+                            <p class="font-body-md text-on-surface-variant">Análisis detallado del desgaste físico</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-label-technical text-secondary text-xl font-bold uppercase">Estado:
+                                Mint</span>
+                        </div>
+                    </div>
+                    <!-- Condition Meter -->
+                    <div class="mb-gutter">
+                        <div class="flex justify-between mb-2 font-label-technical text-xs uppercase opacity-60">
+                            <span>Fair</span>
+                            <span>Good</span>
+                            <span>Excellent</span>
+                            <span class="text-secondary font-bold">Mint</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+                            <div class="h-full bg-secondary-container w-1/4 border-r border-surface"></div>
+                            <div class="h-full bg-secondary-container w-1/4 border-r border-surface"></div>
+                            <div class="h-full bg-secondary-container w-1/4 border-r border-surface"></div>
+                            <div class="h-full bg-secondary w-1/4"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-gutter">
+                        <div class="flex flex-col gap-2">
+                            <div class="aspect-square bg-surface-container-high rounded overflow-hidden">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="Macro photography showing the flawless condition of the carbon fiber seat post and clamp. Studio lighting reveals no scratches or abrasions, emphasizing the mint quality of the bike."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1GYPlj944E659ZExbovoUMHkCjGX8PNAmacMY2YCkL3hILD73hsyPS5LZwmAuuLnmT26dopoo-hR6eE9N7ckquXKxBFF1frtQRaaMCd-BTqPeLN7Ny_xCpYojcCcXZnowKiYhWbK7kGwH_rVa-QcIZrd_qaIHEOWUMZQKwMiITYBldqX_OjtZ2ZvGXgfkh5alh1PIX3m7jHL6UFoGwVKJsaes5uZ5OIBomgrcMZRd-TVqitvXQspy0JR1nYu8qzDbMPoGaWdnYmw" />
+                            </div>
+                            <p class="font-label-technical text-xs uppercase text-center text-on-surface-variant">Vainas
+                                Traseras</p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="aspect-square bg-surface-container-high rounded overflow-hidden">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="Close-up of the front fork and disk brake system. The image is crisp, showing perfect maintenance and cleanliness in a professional bike shop setting."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC28l9zwrmaKdX7BgbkshuWyRnD3OMSkLOInLqfgZWh1baun3KB2eVvByxCzuavyQSOl8RiWuFiST5Mb-D8gqe4VNlsWNpvFm5ixPgrEnK7x9Y5vljSWZ5KIrfIq9lf2qjEIE6VQ3923a-6--b4CIpvEULA7WP7buzv0r3dXVpMzjXn0NPFLk0J6Bur3MWPpnci7kbPhhIrsogPavU3tPdUin_cqkIY9-d7Go5dz5vnIb6kPshEx-nXOMsnxd3IV5UOVyHvZVLEvd8" />
+                            </div>
+                            <p class="font-label-technical text-xs uppercase text-center text-on-surface-variant">Zona
+                                de Pedalier</p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="aspect-square bg-surface-container-high rounded overflow-hidden">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="Detailed view of the bicycle cassette and chain. Everything is pristine and well-lubricated, highlighting high-performance reliability."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnS87F-nssewnKwwqm2nBytg_iQCNu-ENJVEybsj22-EAOClrifVshuNfpOSe9azoUre20bWbQJIhQYOP5jwoZ_l1l2QgICKpgp7DzEUDqB9OBVE6TS0iNFajfc9kClGglBRfFlfW_aoefBUZI43KLkALLymPHchy9wsjQbyoHWjXtSVNz7j-exddNDXjjPLnvODjgvFyqPB_c6b9E0DfFEmQSI3m32mY78PJvwOvR2XDKfstP8R9uyI2Z74xbc-ZNbn1kQwQNbjI" />
+                            </div>
+                            <p class="font-label-technical text-xs uppercase text-center text-on-surface-variant">
+                                Cassette / Cadena</p>
+                        </div>
+                    </div>
+                    <div class="font-body-md text-on-surface-variant space-y-4">
+                        <p>La unidad ha sido utilizada únicamente para exhibición y rodajes de prueba en asfalto
+                            controlado. No presenta impactos, ni micro-fisuras detectadas por escáner de ultrasonido.
+                        </p>
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li>Pintura original sin retoques.</li>
+                            <li>Componentes de desgaste (cadena, pastillas) al 95% de vida útil.</li>
+                            <li>Actualización de firmware Di2 completada (V.2.4).</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+            <!-- Right Column: Purchase & Seller -->
+            <div class="lg:col-span-4 flex flex-col gap-stack-lg">
+                <!-- Pricing & Title -->
+                <div class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-lg">
+                    <h1 class="font-display-lg text-display-lg uppercase mb-2">S-Works Tarmac SL7</h1>
+                    <p class="font-body-lg text-on-surface-variant mb-6 uppercase tracking-wider">Edición Carbon
+                        Graphite / Silver</p>
+                    <div class="flex items-baseline gap-2 mb-gutter">
+                        <span class="font-display-lg text-display-lg text-primary">8.499 €</span>
+                        <span class="font-body-md text-on-surface-variant line-through">11.200 €</span>
+                    </div>
+                    <div class="space-y-3 mb-gutter">
+                        <div class="flex items-center gap-3 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-secondary"
+                                data-icon="check_circle">check_circle</span>
+                            <span class="font-label-technical uppercase">Envío asegurado a todo el país</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-secondary"
+                                data-icon="check_circle">check_circle</span>
+                            <span class="font-label-technical uppercase">Devolución gratuita (15 días)</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full bg-primary text-on-primary font-cta text-cta uppercase py-5 rounded-sm hover:bg-on-surface-variant transition-colors flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined" data-icon="lock">lock</span>
+                        Proceder al Pago Seguro
+                    </button>
+                    <p class="mt-4 text-center font-label-technical text-[11px] text-on-surface-variant uppercase">
+                        Financiación disponible hasta 36 meses sin intereses.
+                    </p>
+                </div>
+                <!-- Secure Payment Widget -->
+                <div class="bg-surface-container-low border border-outline-variant p-gutter rounded-lg space-y-6">
+                    <h4
+                        class="font-label-technical text-label-technical uppercase text-primary border-b border-outline-variant pb-2">
+                        Sistema de Transacción Elite</h4>
+                    <div class="flex gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl"
+                            data-icon="shield_with_heart">shield_with_heart</span>
+                        <div>
+                            <p class="font-cta text-sm uppercase">Compra Protegida</p>
+                            <p class="font-body-md text-xs text-on-surface-variant">Tu dinero se libera solo cuando
+                                recibes y apruebas el equipo.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl"
+                            data-icon="account_balance">account_balance</span>
+                        <div>
+                            <p class="font-cta text-sm uppercase">Gestión Escrow</p>
+                            <p class="font-body-md text-xs text-on-surface-variant">Los fondos permanecen en una cuenta
+                                de custodia neutral e inviolable.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl"
+                            data-icon="local_shipping">local_shipping</span>
+                        <div>
+                            <p class="font-cta text-sm uppercase">Envío para Inspección</p>
+                            <p class="font-body-md text-xs text-on-surface-variant">El producto pasa por nuestro hub
+                                logístico para verificación final antes de la entrega.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Seller Info -->
+                <div class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-16 h-16 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+                            <img class="w-full h-full object-cover"
+                                data-alt="Professional portrait of an elite bike seller in a high-end cycling boutique setting. Warm studio lighting and professional demeanor."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdAYtrav85IfMxU6samXYGEjTxgjys3V21q0I_Hb5lQCEh3xqb51pJGSemqHt5GtM4O-lBeX-ntNzbqc7Mp7JRrDPnBZGgPjUIuHhKhrAD73x-QJqNRKu89w08Rm8LmhK8oY4gfWfHD_UBcEFYXJ0S6DxjqrKzTQHoKPLuKLA12BS-P9SZpORFh0OPWyArT0KBXoz08_oh5zVWzeito3Rcr7Uh5I60HE4qV74x2KPnrlmsfb6t1iaGL1_1PBc_rh6MT57EGsDeaoU" />
+                        </div>
+                        <div>
+                            <p class="font-cta text-cta uppercase">VeloElite Labs</p>
+                            <p class="font-label-technical text-on-surface-variant uppercase">Vendedor Certificado Pro
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2 mb-6">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-label-technical text-xs uppercase text-on-surface-variant">Reputación</span>
+                            <span class="font-label-technical text-secondary text-xs font-bold">EXCELENTE</span>
+                        </div>
+                        <div class="h-1 w-full bg-surface-container-highest rounded-full flex">
+                            <div class="h-full bg-secondary w-[98%]"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="border border-outline-variant p-2">
+                            <p class="font-headline-sm text-lg">142</p>
+                            <p class="font-label-technical text-[10px] uppercase text-on-surface-variant">Ventas</p>
+                        </div>
+                        <div class="border border-outline-variant p-2">
+                            <p class="font-headline-sm text-lg">100%</p>
+                            <p class="font-label-technical text-[10px] uppercase text-on-surface-variant">Positivo</p>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full mt-6 border border-primary text-primary font-cta text-sm uppercase py-3 rounded-sm hover:bg-primary hover:text-on-primary transition-all">
+                        Contactar Vendedor
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Related Technical Details Bento -->
+        <section class="mt-stack-lg">
+            <h3 class="font-headline-md text-headline-md uppercase mb-gutter">Garantía de Autenticidad</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                <div
+                    class="md:col-span-2 bg-primary text-on-primary p-gutter rounded-lg flex flex-col justify-between min-h-[240px]">
+                    <span class="material-symbols-outlined text-secondary text-4xl" data-icon="biotech">biotech</span>
+                    <div>
+                        <h4 class="font-headline-sm text-headline-sm uppercase mb-2">Escaneo de Carbono</h4>
+                        <p class="font-body-md opacity-80">Utilizamos tecnología de ultrasonidos para asegurar que no
+                            existan delaminaciones internas ocultas tras la pintura.</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-lg flex flex-col justify-between">
+                    <span class="material-symbols-outlined text-primary text-4xl"
+                        data-icon="history_edu">history_edu</span>
+                    <div>
+                        <h4 class="font-cta text-sm uppercase mb-2">Certificado Digital</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant">Recibe un NFT de autenticidad que
+                            registra todo el historial de mantenimiento.</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-gutter rounded-lg flex flex-col justify-between">
+                    <span class="material-symbols-outlined text-primary text-4xl"
+                        data-icon="support_agent">support_agent</span>
+                    <div>
+                        <h4 class="font-cta text-sm uppercase mb-2">Asistente Elite</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant">Acceso directo a un técnico para dudas
+                            sobre el montaje inicial de tu compra.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-primary border-t-4 border-secondary mt-stack-lg">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-stack-lg gap-gutter max-w-container-max mx-auto">
+            <div class="font-headline-sm text-headline-sm font-black text-on-primary">MERCADO SPORT</div>
+            <div class="flex gap-gutter font-body-md text-on-primary-container">
+                <a class="hover:text-on-primary transition-colors" href="#">Certificación</a>
+                <a class="hover:text-on-primary transition-colors" href="#">Términos</a>
+                <a class="hover:text-on-primary transition-colors" href="#">Ayuda</a>
+                <a class="hover:text-on-primary transition-colors" href="#">Contacto</a>
+                <a class="hover:text-on-primary transition-colors" href="#">Privacidad</a>
+            </div>
+            <div class="font-label-technical text-label-technical text-on-primary-container uppercase">
+                © 2024 MERCADO SPORT. PRECISIÓN EN ALTO RENDIMIENTO.
+            </div>
+        </div>
+    </footer>
+    <script>
+        function changeImage(el, src) {
+            document.getElementById('main-product-image').src = src;
+
+            // Update active thumbnail state
+            const thumbs = el.parentElement.getElementsByTagName('button');
+            for (let thumb of thumbs) {
+                thumb.classList.remove('active-thumb');
+            }
+            el.classList.add('active-thumb');
+        }
+
+        // Simple scroll reveal effect for images
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (sectionTop < windowHeight * 0.9) {
+                    section.classList.add('opacity-100');
+                    section.classList.remove('opacity-0');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

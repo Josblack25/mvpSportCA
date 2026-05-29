@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login | MERCADO SPORT ELITE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e1e2e4",
+                        "surface-container-high": "#e7e8ea",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "primary": "#000000",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-secondary-container": "#576a00",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#45474b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#45474b",
+                        "surface-container": "#edeef0",
+                        "tertiary-container": "#191c22",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#81848b",
+                        "on-secondary-fixed": "#171e00",
+                        "inverse-primary": "#c6c6cc",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-tint": "#5d5e63",
+                        "secondary-fixed-dim": "#b0d500",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#c7ef00",
+                        "on-primary-container": "#838389",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#e1e2ea",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#caf300",
+                        "background": "#f8f9fb",
+                        "primary-fixed": "#e2e2e8",
+                        "outline": "#76777b",
+                        "on-tertiary-fixed": "#191c22",
+                        "primary-container": "#1a1c20",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "outline-variant": "#c6c6cb",
+                        "surface-bright": "#f8f9fb",
+                        "surface-variant": "#e1e2e4",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-surface": "#191c1e",
+                        "surface-dim": "#d9dadc",
+                        "secondary": "#536600",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface": "#f8f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "stack-md": "16px",
+                        "stack-sm": "4px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-technical": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "headline-sm": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .technical-grid {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+    <!-- Hero Background Wrapper -->
+    <div class="fixed inset-0 z-0 technical-grid opacity-60 pointer-events-none"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <img class="w-full h-full object-cover grayscale opacity-[0.03]"
+            data-alt="A highly detailed close-up of a carbon fiber bicycle frame and mechanical gears, showing intricate textures and precision engineering. The lighting is cold and professional, utilizing a high-contrast monochromatic color palette that emphasizes technical performance. The atmosphere is quiet and premium, reflecting an elite sporting environment with sharp focus and cinematic depth of field."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrdEEAhP29PwohsHpPwIjudsTjxfh4b82IVeyHdIKghoBCJImV8UkxwsnUSRtFsSe0x4CuuZgyynyILgfIhVd1eMx5l3_6lwvnrJ7FbaMx7UB7deG6a4l4mf4tWPNxbv75fXyzCxZdrEDVUMoQLQXrDsReNcbazVngLQJsbBQLlQP_hjJUYMCcxwwwB9RGb5mGrNZL4bEPsipdjOwTXizRmxFl-QFB1UMsfqeJquxaN2K-1hPHePFWqHB_wE94F5oSPmmKUGgijEg" />
+    </div>
+    <!-- Main Content -->
+    <main
+        class="relative z-10 flex-grow flex items-center justify-center px-margin-mobile md:px-margin-desktop py-stack-lg">
+        <div class="w-full max-w-[480px] space-y-stack-lg">
+            <!-- Branding Header -->
+            <header class="text-center space-y-stack-sm">
+                <h1 class="font-display-lg text-display-lg uppercase tracking-tighter text-primary">
+                    MERCADO SPORT
+                </h1>
+                <div class="flex items-center justify-center space-x-2">
+                    <span class="h-[1px] w-8 bg-outline-variant"></span>
+                    <span class="font-label-technical text-label-technical text-outline uppercase tracking-widest">Elite
+                        Technical</span>
+                    <span class="h-[1px] w-8 bg-outline-variant"></span>
+                </div>
+            </header>
+            <!-- Login Card -->
+            <div
+                class="bg-surface-container-lowest border border-outline-variant p-8 md:p-12 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div class="mb-stack-lg">
+                    <h2 class="font-headline-sm text-headline-sm text-primary mb-1 uppercase">ACCESO ELITE</h2>
+                    <p class="font-body-md text-on-surface-variant">Ingrese sus credenciales de rendimiento.</p>
+                </div>
+                <form class="space-y-6" onsubmit="return false;">
+                    <!-- Email Field -->
+                    <div class="space-y-2">
+                        <label
+                            class="font-label-technical text-label-technical text-on-surface-variant uppercase flex justify-between"
+                            for="email">
+                            <span>Correo Electrónico</span>
+                            <span class="text-primary opacity-40">REQUIRED_FIELD</span>
+                        </label>
+                        <div class="relative group">
+                            <input
+                                class="w-full bg-surface-container-low border border-outline-variant px-4 py-3 font-body-md focus:border-primary focus:ring-0 transition-all outline-none"
+                                id="email" name="email" placeholder="usuario@elitesport.com" type="email" />
+                            <span
+                                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">
+                                alternate_email
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Password Field -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-end">
+                            <label class="font-label-technical text-label-technical text-on-surface-variant uppercase"
+                                for="password">Contraseña</label>
+                            <a class="font-label-technical text-[11px] text-primary hover:underline transition-all opacity-70 hover:opacity-100"
+                                href="#">¿OLVIDÉ MI CONTRASEÑA?</a>
+                        </div>
+                        <div class="relative group">
+                            <input
+                                class="w-full bg-surface-container-low border border-outline-variant px-4 py-3 font-body-md focus:border-primary focus:ring-0 transition-all outline-none"
+                                id="password" name="password" placeholder="••••••••••••" type="password" />
+                            <span
+                                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">
+                                lock
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Primary Action -->
+                    <button
+                        class="w-full bg-secondary-fixed text-on-secondary-fixed font-cta text-cta py-5 uppercase tracking-widest hover:bg-secondary-fixed-dim transition-colors flex items-center justify-center space-x-2 border-none"
+                        type="submit">
+                        <span>INICIAR SESIÓN</span>
+                        <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+                    </button>
+                </form>
+                <!-- Divider -->
+                <div class="flex items-center my-stack-lg">
+                    <div class="flex-grow h-[1px] bg-outline-variant"></div>
+                    <span class="px-4 font-label-technical text-[10px] text-outline-variant uppercase">Identidad de
+                        Terceros</span>
+                    <div class="flex-grow h-[1px] bg-outline-variant"></div>
+                </div>
+                <!-- Social Logins -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button
+                        class="flex items-center justify-center py-3 border border-outline-variant hover:bg-surface-container-high transition-colors font-label-technical text-label-technical uppercase space-x-2">
+                        <img alt="Google" class="w-4 h-4 grayscale opacity-80"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH-L-9mORLOVr3KUro61wg79_A5Xye37rP5Yv5ceFzjjmEyFn4yYkxRCVsVdZmE3W0Y7LCDQU7vYLAgHi-AFtjuCITB7R8cWQPTPkk7Rv0wMddtc5tSeWjLHxhD4o2Wm7hcMAa7EGaf63wXeFeN24WjsXDKwyJJpVxres55QBt1xf4g1MtjrSezOOIwnYU9kshIJG6qHzMcoquv13fCrzT74VexdITYPnsv1Zk4yKAh7q3XTNIOilpj-tW5NlUxD8NDGGr1Zcq2vg" />
+                        <span>Google</span>
+                    </button>
+                    <button
+                        class="flex items-center justify-center py-3 border border-outline-variant hover:bg-surface-container-high transition-colors font-label-technical text-label-technical uppercase space-x-2">
+                        <span class="material-symbols-outlined text-[18px] filled-icon"
+                            style="font-variation-settings: 'FILL' 1;">ios</span>
+                        <span>Apple ID</span>
+                    </button>
+                </div>
+                <!-- Secondary Option -->
+                <div class="mt-8 pt-8 border-t border-outline-variant text-center">
+                    <p class="font-body-md text-on-surface-variant">
+                        ¿No tienes cuenta?
+                        <a class="text-primary font-bold hover:underline transition-all" href="#">REGISTRARME</a>
+                    </p>
+                </div>
+            </div>
+            <!-- Trust Signal -->
+            <div class="flex items-center justify-center space-x-2 opacity-60">
+                <span class="material-symbols-outlined text-[16px] text-primary">encrypted</span>
+                <span class="font-label-technical text-[11px] uppercase tracking-wider text-primary">Conexión Encriptada
+                    SSL 256-bit</span>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="relative z-10 w-full mt-auto bg-surface-container-lowest border-t border-outline-variant">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-stack-md max-w-container-max mx-auto gap-4">
+            <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-secondary-fixed animate-pulse"></div>
+                <p class="font-label-technical text-[10px] text-on-surface-variant uppercase tracking-widest">
+                    © 2024 ELITE TECHNICAL. CERTIFIED AUTHENTIC EQUIPMENT.
+                </p>
+            </div>
+            <nav class="flex space-x-6">
+                <a class="font-label-technical text-[10px] text-on-surface-variant hover:text-primary uppercase transition-colors"
+                    href="#">Privacidad</a>
+                <a class="font-label-technical text-[10px] text-on-surface-variant hover:text-primary uppercase transition-colors"
+                    href="#">Términos</a>
+                <a class="font-label-technical text-[10px] text-on-surface-variant hover:text-primary uppercase transition-colors"
+                    href="#">Soporte</a>
+            </nav>
+        </div>
+    </footer>
+    <script>
+        // Simple micro-interaction for input fields
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.parentElement.style.transition = 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Atmospheric effect: Subtle mouse-following light shift
+        document.body.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            const grid = document.querySelector('.technical-grid');
+            if (grid) {
+                grid.style.backgroundPosition = `${x * 10}px ${y * 10}px`;
+            }
+        });
+    </script>
+</body>
+
+</html>

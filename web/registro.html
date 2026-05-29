@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Registro | MERCADO SPORT</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8ea",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9fb",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed": "#191c22",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "on-primary-container": "#838389",
+                        "secondary-container": "#c7ef00",
+                        "surface-tint": "#5d5e63",
+                        "primary": "#000000",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-surface-variant": "#45474b",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#81848b",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#e2e2e8",
+                        "primary-container": "#1a1c20",
+                        "on-secondary-fixed": "#171e00",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "outline-variant": "#c6c6cb",
+                        "secondary": "#536600",
+                        "on-secondary-container": "#576a00",
+                        "secondary-fixed-dim": "#b0d500",
+                        "outline": "#76777b",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fb",
+                        "on-primary-fixed-variant": "#45474b",
+                        "inverse-primary": "#c6c6cc",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-container": "#191c22",
+                        "surface-variant": "#e1e2e4",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9fb",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadc",
+                        "surface-container": "#edeef0",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#caf300",
+                        "tertiary-fixed": "#e1e2ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "4px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "label-technical": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8f9fb;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .technical-border {
+            border: 1px solid #E2E4E9;
+        }
+
+        .technical-border:hover {
+            border: 1px solid #000000;
+        }
+
+        .bg-split {
+            background: linear-gradient(90deg, #f8f9fb 50%, #ffffff 50%);
+        }
+
+        @media (max-width: 768px) {
+            .bg-split {
+                background: #f8f9fb;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-on-surface antialiased">
+    <!-- Top Header (No Nav as per Shell Suppression Rule for Transactional Screens) -->
+    <header class="w-full top-0 sticky bg-surface z-50">
+        <div
+            class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto">
+            <span class="font-display-lg text-headline-sm md:text-display-lg tracking-tighter text-primary">MERCADO
+                SPORT</span>
+            <a class="font-cta text-cta uppercase text-on-surface-variant hover:text-primary flex items-center gap-base transition-colors"
+                href="/">
+                <span class="material-symbols-outlined">close</span>
+                <span class="hidden md:inline">Cancelar</span>
+            </a>
+        </div>
+    </header>
+    <main class="min-h-[calc(100vh-140px)] flex items-center justify-center py-stack-lg px-margin-mobile">
+        <div class="max-w-container-max w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-gutter items-stretch">
+            <!-- Buyer Option -->
+            <div
+                class="group relative flex flex-col bg-white technical-border p-stack-lg md:p-12 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#000000]">
+                <div class="absolute top-0 right-0 p-stack-md">
+                    <span class="font-label-technical text-label-technical text-on-surface-variant/40">STEP
+                        01/ROLE</span>
+                </div>
+                <div class="mb-stack-lg">
+                    <div class="w-16 h-16 bg-surface-container flex items-center justify-center mb-stack-md">
+                        <span class="material-symbols-outlined text-[32px] text-primary">shopping_basket</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Registrarme como Comprador
+                    </h2>
+                    <p class="font-body-lg text-on-surface-variant max-w-md">Accede a la selección más rigurosa de
+                        equipamiento deportivo de élite certificado.</p>
+                </div>
+                <div class="space-y-stack-md mb-auto">
+                    <div class="flex items-start gap-stack-md">
+                        <span class="material-symbols-outlined text-secondary pt-1"
+                            style="font-variation-settings: 'FILL' 1;">verified</span>
+                        <div>
+                            <p class="font-cta text-cta uppercase text-primary">Certificación de Calidad</p>
+                            <p class="font-label-technical text-label-technical text-on-surface-variant">Cada artículo
+                                pasa por un proceso de inspección de 24 puntos.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-stack-md">
+                        <span class="material-symbols-outlined text-secondary pt-1"
+                            style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+                        <div>
+                            <p class="font-cta text-cta uppercase text-primary">Compra Protegida</p>
+                            <p class="font-label-technical text-label-technical text-on-surface-variant">Garantía de
+                                autenticidad o devolución total de tu inversión.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-stack-md">
+                        <span class="material-symbols-outlined text-secondary pt-1"
+                            style="font-variation-settings: 'FILL' 1;">speed</span>
+                        <div>
+                            <p class="font-cta text-cta uppercase text-primary">Logística Pro</p>
+                            <p class="font-label-technical text-label-technical text-on-surface-variant">Envío
+                                especializado para equipos de alta precisión y volumen.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <button
+                        class="w-full bg-primary text-on-primary py-5 px-stack-lg font-cta text-cta uppercase flex items-center justify-center gap-stack-sm hover:bg-on-surface-variant transition-all active:scale-95">
+                        Continuar como Comprador
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+                <!-- Background Image Decoration -->
+                <div class="mt-stack-lg opacity-10 group-hover:opacity-20 transition-opacity">
+                    <img alt="Elite Cycling" class="w-full h-40 object-cover grayscale"
+                        data-alt="A cinematic close-up of a professional high-carbon fiber road bike frame in a minimalist, high-contrast studio. The lighting is sharp and technical, highlighting the intricate weave of the carbon fiber and the premium matte black finish. The mood is powerful and elite, reflecting a high-end sports marketplace aesthetic with clean lines and no clutter."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHx68_qWJy7l6ViSd9obRLLzvYt0EcSxt0ADlU6ykm4puPIOHVHZn_6owe1PCcGKu8DZh3YVHd4I1L6UAbpqlNv7yjkwX4xwdnC9K1wf2Y2PseLDoe9Nyp3e7UO2joNw_bp-J_5gmWPbdKiBHQBZfL8J3uIK-Fho7HA_l4D_zXsQSA-D5SetwMTmF8E3d1iqN35HPQXp9ASwZ2Qx3ySbMIlRHyrnnEgz6sXK6E3qRBOpBcd-nYUXarcidOhB0BwszJQzLyv6oNsB0" />
+                </div>
+            </div>
+            <!-- Seller Option -->
+            <div
+                class="group relative flex flex-col bg-primary-container technical-border p-stack-lg md:p-12 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#c7ef00]">
+                <div class="absolute top-0 right-0 p-stack-md">
+                    <span class="font-label-technical text-label-technical text-white/40">STEP 01/ROLE</span>
+                </div>
+                <div class="mb-stack-lg">
+                    <div class="w-16 h-16 bg-secondary-container flex items-center justify-center mb-stack-md">
+                        <span class="material-symbols-outlined text-[32px] text-tertiary">sell</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md text-white mb-stack-sm">Vender Equipo Elite</h2>
+                    <p class="font-body-lg text-white/70 max-w-md">Convierte tu equipamiento de alto rendimiento en
+                        capital para tu próximo desafío.</p>
+                </div>
+                <div class="space-y-stack-md mb-auto">
+                    <div class="flex items-start gap-stack-md">
+                        <span class="material-symbols-outlined text-secondary-fixed-dim pt-1"
+                            style="font-variation-settings: 'FILL' 1;">analytics</span>
+                        <div>
+                            <p class="font-cta text-cta uppercase text-white">Tasación Técnica</p>
+                            <p class="font-label-technical text-label-technical text-white/50">Algoritmo de precios
+                                basado en el mercado real de equipos pro.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-stack-md">
+                        <span class="material-symbols-outlined text-secondary-fixed-dim pt-1"
+                            style="font-variation-settings: 'FILL' 1;">groups</span>
+                        <div>
+                            <p class="font-cta text-cta uppercase text-white">Audiencia Curada</p>
+                            <p class="font-label-technical text-label-technical text-white/50">Tu equipo será visto
+                                únicamente por deportistas serios y federados.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-stack-md">
+                        <span class="material-symbols-outlined text-secondary-fixed-dim pt-1"
+                            style="font-variation-settings: 'FILL' 1;">payments</span>
+                        <div>
+                            <p class="font-cta text-cta uppercase text-white">Pago Asegurado</p>
+                            <p class="font-label-technical text-label-technical text-white/50">Sistema de depósito en
+                                garantía para transacciones de alto valor.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <button
+                        class="w-full bg-secondary-container text-tertiary py-5 px-stack-lg font-cta text-cta uppercase flex items-center justify-center gap-stack-sm hover:bg-secondary-fixed-dim transition-all active:scale-95">
+                        Registrarme como Vendedor
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+                <!-- Background Image Decoration -->
+                <div class="mt-stack-lg opacity-10 group-hover:opacity-30 transition-opacity">
+                    <img alt="High Performance Golf" class="w-full h-40 object-cover"
+                        data-alt="A professional set of high-end titanium golf irons arranged precisely in a premium black leather bag. The shot is low-angle and dramatic, with cool blue and sharp white highlights emphasizing the precision engineering of the clubs. The background is a dark, sophisticated studio setting that conveys an atmosphere of luxury and professional performance."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHYAgjsG3e54aukpJZPcufb1gXtxAaDRSHkHn8JQNdlPf42IaRzeG65vMt7C3EyiuCzxUUhQ0upl9R7AtftC5qu7qoVatDM7D_0F963IlV2UishGkpRXjzyDA84V2fgmph6ePspWsoE7_zFlX_9DcjYZ9x5EgTQ_qLYLPDkYchQGXLrxn6qzLdthxn2NGaiQOZ1xFrppeGJdqRmu76YdOu2Pt8J-3VyBF8LIYtTypQBJPtVBFIKv3nA95rMS4A24i06SaLgtxaGkE" />
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer Technical Info -->
+    <footer class="w-full py-stack-lg border-t border-outline-variant">
+        <div
+            class="max-w-container-max mx-auto px-margin-mobile flex flex-col md:flex-row justify-between items-center gap-stack-md">
+            <div class="flex items-center gap-stack-md">
+                <div
+                    class="flex items-center gap-stack-sm bg-primary-container text-secondary-fixed px-3 py-1 rounded-sm">
+                    <span class="material-symbols-outlined text-sm"
+                        style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                    <span class="font-label-technical text-[10px] tracking-widest uppercase">Certified Mercado
+                        Security</span>
+                </div>
+                <p class="font-label-technical text-label-technical text-on-surface-variant">© 2024 MERCADO SPORT. ELITE
+                    PERFORMANCE GUARANTEED.</p>
+            </div>
+            <div class="flex gap-stack-lg">
+                <a class="font-label-technical text-label-technical text-on-surface-variant hover:text-primary"
+                    href="#">SOPORTE</a>
+                <a class="font-label-technical text-label-technical text-on-surface-variant hover:text-primary"
+                    href="#">LEGAL</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Subtle scale or lift effect handled by Tailwind but could add JS effects here
+            });
+        });
+    </script>
+</body>
+
+</html>

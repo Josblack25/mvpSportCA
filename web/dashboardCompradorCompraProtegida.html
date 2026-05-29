@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-bright": "#f8f9fb",
+                        "on-secondary-container": "#576a00",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#c7ef00",
+                        "outline": "#76777b",
+                        "tertiary-fixed": "#e1e2ea",
+                        "surface-container-low": "#f3f4f6",
+                        "outline-variant": "#c6c6cb",
+                        "surface-variant": "#e1e2e4",
+                        "secondary-fixed-dim": "#b0d500",
+                        "on-tertiary-fixed": "#191c22",
+                        "on-tertiary-container": "#81848b",
+                        "on-secondary-fixed": "#171e00",
+                        "on-surface-variant": "#45474b",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#191c22",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-primary-container": "#838389",
+                        "primary-container": "#1a1c20",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#caf300",
+                        "error-container": "#ffdad6",
+                        "primary": "#000000",
+                        "surface-dim": "#d9dadc",
+                        "surface": "#f8f9fb",
+                        "surface-tint": "#5d5e63",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-container": "#edeef0",
+                        "background": "#f8f9fb",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#e2e2e8",
+                        "secondary": "#536600",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#45474b",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#1a1c20",
+                        "inverse-primary": "#c6c6cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "base": "8px",
+                        "stack-sm": "4px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"],
+                        "label-technical": ["JetBrains Mono"],
+                        "headline-md": ["Archivo Narrow"],
+                        "headline-sm": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .step-active {
+            color: var(--tw-color-secondary);
+            border-color: var(--tw-color-secondary);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #000000 !important;
+            border-width: 2px !important;
+        }
+
+        .escrow-glow {
+            box-shadow: 0 0 15px rgba(199, 239, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+    <!-- TopNavBar (Shared Component Logic - Active: None for Checkout Focus) -->
+    <header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-50">
+        <div class="flex justify-between items-center px-margin-desktop py-base max-w-container-max mx-auto">
+            <div class="font-display-lg text-display-lg tracking-tighter text-primary">MERCADO SPORT</div>
+            <div class="hidden md:flex items-center gap-gutter">
+                <span class="flex items-center gap-2 font-label-technical text-label-technical text-on-surface-variant">
+                    <span class="material-symbols-outlined text-secondary"
+                        style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                    COMPRA PROTEGIDA
+                </span>
+            </div>
+            <div class="flex items-center gap-stack-md">
+                <span class="material-symbols-outlined text-primary">shopping_cart</span>
+                <span class="material-symbols-outlined text-primary">person</span>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+        <!-- Title & Sello de Protección Elite -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-stack-lg gap-gutter">
+            <div>
+                <h1 class="font-display-lg text-display-lg uppercase">Checkout - Compra Protegida</h1>
+                <p class="font-body-lg text-on-surface-variant mt-2 max-w-2xl">Finaliza tu adquisición con la seguridad
+                    de nuestro sistema de custodia institucional para equipamiento de alto rendimiento.</p>
+            </div>
+            <div
+                class="bg-primary-container text-secondary-fixed p-4 border border-secondary flex items-center gap-4 escrow-glow">
+                <span class="material-symbols-outlined text-[40px]"
+                    style="font-variation-settings: 'FILL' 1;">gpp_good</span>
+                <div>
+                    <p class="font-label-technical text-[11px] text-on-primary-fixed-variant leading-none mb-1">SISTEMA
+                        CERTIFICADO</p>
+                    <p class="font-cta text-cta uppercase leading-tight">Sello de Protección Elite</p>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+            <!-- Left Column: Order & Logistics -->
+            <div class="lg:col-span-7 space-y-stack-lg">
+                <!-- Section 1: Order Summary (Condensed for checkout) -->
+                <section class="bg-surface-container-lowest border border-outline-variant p-stack-md">
+                    <h2
+                        class="font-headline-sm text-headline-sm uppercase mb-stack-md border-b border-outline-variant pb-base">
+                        1. Resumen de la Orden</h2>
+                    <div class="flex gap-gutter">
+                        <div
+                            class="w-32 h-32 bg-surface-variant shrink-0 border border-outline-variant overflow-hidden">
+                            <img alt="S-Works Tarmac SL7" class="w-full h-full object-cover"
+                                data-alt="A studio photograph of a specialized S-Works Tarmac SL7 professional racing bicycle. The bike is matte black with subtle carbon fiber textures, positioned against a stark, high-key light gray background to emphasize its aerodynamic geometry. Lighting is professional and directional, casting soft technical shadows that highlight the high-end components. The overall aesthetic is ultra-modern, high-fidelity, and premium, aligned with luxury sports marketplace standards."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDgVtOyVmrCDJJSJFMnU_uXuayQWEq7OZABV76XogEDi1mZkvLiYdSrpuWEg6qQjKpJL8rm1ACrNM-IZqCx1zK87x45bZPWHYKyT8WJ7lNLrJRwJb1HuphQaOWyOKv_6APiSB0-kABViA8zn9vtxAg1ZUZggjzeFO7L8UUPRqVQcdhi4mGlcPEfHNl1DSloQzQMPxMvvlL8V96nsi030PyyHxa6ZSyh2v9YosQjlAWLlfM3WTsbxj95bDfRnY28eBMzdUZiG_Hx2M" />
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-headline-sm text-headline-sm">Specialized S-Works Tarmac SL7</h3>
+                                <p class="font-label-technical text-on-surface-variant">ID: #MS-77291</p>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant mt-1">Talla: 54cm | Grupo: Shimano Dura-Ace
+                                Di2 | Condición: Mint</p>
+                            <div class="mt-stack-md flex items-center justify-between">
+                                <div
+                                    class="bg-primary-container text-secondary-fixed px-3 py-1 font-label-technical text-[12px] flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[16px]"
+                                        style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                                    CALIDAD CERTIFICADA
+                                </div>
+                                <span class="font-display-lg text-headline-md">€8.499</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section 2: Shipping Details -->
+                <section class="bg-surface-container-lowest border border-outline-variant p-stack-md">
+                    <h2
+                        class="font-headline-sm text-headline-sm uppercase mb-stack-md border-b border-outline-variant pb-base">
+                        2. Detalles de Envío</h2>
+                    <form class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+                        <div class="md:col-span-2">
+                            <label class="block font-label-technical text-on-surface-variant mb-1 uppercase">Nombre
+                                Completo</label>
+                            <input class="w-full bg-surface-bright border border-outline-variant p-3 font-body-md"
+                                placeholder="Ej. Alejandro Valenzuela" type="text" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-label-technical text-on-surface-variant mb-1 uppercase">Dirección
+                                de Entrega</label>
+                            <input class="w-full bg-surface-bright border border-outline-variant p-3 font-body-md"
+                                placeholder="Calle, número, colonia" type="text" />
+                        </div>
+                        <div>
+                            <label
+                                class="block font-label-technical text-on-surface-variant mb-1 uppercase">Ciudad</label>
+                            <input class="w-full bg-surface-bright border border-outline-variant p-3 font-body-md"
+                                placeholder="Ciudad de México" type="text" />
+                        </div>
+                        <div>
+                            <label class="block font-label-technical text-on-surface-variant mb-1 uppercase">Código
+                                Postal</label>
+                            <input class="w-full bg-surface-bright border border-outline-variant p-3 font-body-md"
+                                placeholder="00000" type="text" />
+                        </div>
+                    </form>
+                </section>
+                <!-- Section 3: Payment Method -->
+                <section class="bg-surface-container-lowest border border-outline-variant p-stack-md">
+                    <h2
+                        class="font-headline-sm text-headline-sm uppercase mb-stack-md border-b border-outline-variant pb-base">
+                        3. Método de Pago</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+                        <label
+                            class="relative border-2 border-primary p-4 flex items-center gap-4 cursor-pointer hover:bg-surface-container-low transition-colors">
+                            <input checked="" class="hidden" name="payment" type="radio" />
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-variation-settings: 'FILL' 1;">credit_card</span>
+                            <div>
+                                <p class="font-cta text-cta uppercase">Tarjeta de Crédito/Débito</p>
+                                <p class="font-label-technical text-[11px] text-on-surface-variant">VISA, MASTERCARD,
+                                    AMEX</p>
+                            </div>
+                            <div class="absolute top-2 right-2">
+                                <div class="w-4 h-4 rounded-full border-4 border-primary"></div>
+                            </div>
+                        </label>
+                        <label
+                            class="relative border border-outline-variant p-4 flex items-center gap-4 cursor-pointer hover:bg-surface-container-low transition-colors">
+                            <input class="hidden" name="payment" type="radio" />
+                            <span class="material-symbols-outlined text-on-surface-variant">account_balance</span>
+                            <div>
+                                <p class="font-cta text-cta uppercase">SPEI (Transferencia)</p>
+                                <p class="font-label-technical text-[11px] text-on-surface-variant">MÉXICO ONLY -
+                                    PROCESAMIENTO INMEDIATO</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="mt-stack-md pt-stack-md border-t border-outline-variant/30 space-y-stack-md">
+                        <div>
+                            <label class="block font-label-technical text-on-surface-variant mb-1 uppercase">Número de
+                                Tarjeta</label>
+                            <div class="relative">
+                                <input
+                                    class="w-full bg-surface-bright border border-outline-variant p-3 font-label-technical tracking-widest"
+                                    placeholder="0000 0000 0000 0000" type="text" />
+                                <div class="absolute right-3 top-3 flex gap-1 opacity-40">
+                                    <span class="material-symbols-outlined">brand_family</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-stack-md">
+                            <div>
+                                <label
+                                    class="block font-label-technical text-on-surface-variant mb-1 uppercase">Expiración
+                                    (MM/AA)</label>
+                                <input
+                                    class="w-full bg-surface-bright border border-outline-variant p-3 font-label-technical"
+                                    placeholder="MM/AA" type="text" />
+                            </div>
+                            <div>
+                                <label
+                                    class="block font-label-technical text-on-surface-variant mb-1 uppercase">CVC</label>
+                                <input
+                                    class="w-full bg-surface-bright border border-outline-variant p-3 font-label-technical"
+                                    placeholder="123" type="text" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Right Column: Sidebar (Escrow & Total) -->
+            <div class="lg:col-span-5 sticky top-24 space-y-gutter">
+                <!-- Escrow Explanation -->
+                <div class="bg-primary-container text-on-primary p-gutter border-l-4 border-secondary shadow-lg">
+                    <div class="flex items-center gap-2 mb-stack-md">
+                        <span class="material-symbols-outlined text-secondary"
+                            style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+                        <h3 class="font-headline-sm text-headline-sm text-white uppercase tracking-tight">Escrow System
+                        </h3>
+                    </div>
+                    <p class="font-body-md text-on-primary-container leading-relaxed italic">
+                        "Tu pago está protegido. Los fondos se mantienen en custodia hasta que recibas e inspecciones el
+                        equipo."
+                    </p>
+                    <div class="mt-stack-md grid grid-cols-1 gap-base">
+                        <div class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                            <p class="font-label-technical text-[12px] text-white/80">Verificación mecánica previa al
+                                envío.</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                            <p class="font-label-technical text-[12px] text-white/80">Seguro de transporte internacional
+                                incluido.</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                            <p class="font-label-technical text-[12px] text-white/80">72 horas de inspección técnica al
+                                recibir.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Price Breakdown -->
+                <div class="bg-surface-container-lowest border border-outline-variant p-stack-md">
+                    <h3 class="font-label-technical text-on-surface-variant uppercase mb-stack-md">Total de la
+                        Transacción</h3>
+                    <div class="space-y-base font-body-md">
+                        <div class="flex justify-between">
+                            <span>Subtotal</span>
+                            <span class="font-label-technical">€8.499,00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Envío Especializado (Courier Elite)</span>
+                            <span class="font-label-technical">€250,00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Protección Mercado Sport (2%)</span>
+                            <span class="font-label-technical">€169,98</span>
+                        </div>
+                        <div class="border-t border-outline-variant pt-base flex justify-between items-end mt-stack-md">
+                            <span class="font-headline-sm text-headline-sm uppercase">Total</span>
+                            <div class="text-right">
+                                <p class="text-[12px] font-label-technical text-on-surface-variant leading-none">
+                                    CUSTODIA GARANTIZADA</p>
+                                <p class="font-display-lg text-headline-md text-primary">€8.918,98</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full mt-stack-lg bg-primary text-white py-5 font-cta text-cta uppercase hover:bg-on-surface-variant transition-all active:scale-95 flex items-center justify-center gap-2">
+                        Pagar y Proteger Fondos
+                        <span class="material-symbols-outlined">lock</span>
+                    </button>
+                    <p class="text-center font-label-technical text-[10px] text-on-surface-variant mt-4 uppercase">
+                        Al hacer clic, aceptas el proceso de custodia institucional de Mercado Sport.
+                    </p>
+                </div>
+                <!-- Quality Badge Footer-ish -->
+                <div
+                    class="flex items-center justify-center gap-gutter opacity-50 grayscale hover:grayscale-0 transition-all cursor-default">
+                    <img alt="Stripe Secure" class="h-8 object-contain"
+                        data-alt="A clean, minimalist logo of a global payment security provider like Stripe or Visa Secure, presented in a high-fidelity monochrome style. The image is crisp and professional, symbolizing financial trust and technical reliability in a high-end digital environment. Minimalist lighting and a transparent or clean white background ensure it blends perfectly with a premium UI design."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuArqjTRvP-rCaxhgE8dufvPnUAvbW49cFm3GF0STSruH4OipavXhZ9HuWfWKG69Ifv54FvuNotY0tHjLHH7Dis9rkjKZC9VZOLKEe4M8cLSNJqj3gjRfAsl4tuuIxMtnFL8HIU9THB__guRTBieeWNas3Oa4jCkBOWAxdOLakuRK49qiP2dqJxrVnRE1muuH95ATdOW1LOwt12pLITqkVVjhHZ2XgY8cqCy1JFdeOGU4FPtjkg8JLBKVkvJqdiMAgdZpvJ8eT6ZBwc" />
+                    <img alt="PCI DSS" class="h-8 object-contain"
+                        data-alt="A professional security certification seal for PCI DSS compliance. The graphic is clean, technical, and utilizes a deep graphite and silver color palette to communicate authority. It is designed to sit alongside other high-trust icons in a premium checkout flow, maintaining a sharp, modern corporate aesthetic with zero clutter."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRuqaXKA-I21UDXqXJOPZvnOgCdR6njx1D23aKiS1el0Oo_NAxYt89Y-t5_zZkB6cftqME5sd6vIiRFYn70vTvOmKmb9BKbYZNDMMq7kFWFsk3n82xgpiRw0fVWawRFPF3ohietm2ke31ztY6OV6gby7tm2N7TAalBNbieMukTcoINmGX9ovhxHR7orAi8hrQMHaSt-Iq0YeQsXn4UBUrcl_OhNxOpcic84HI7p4C0qr_Wq9VxxRq2NOJGCY0XZDdq11utHwSZIBI" />
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer (Shared Component Logic) -->
+    <footer class="w-full mt-stack-lg bg-primary-container border-t border-outline">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-lg gap-gutter max-w-container-max mx-auto">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="font-headline-md text-headline-md text-secondary">MERCADO SPORT</div>
+                <p class="font-label-technical text-on-primary-container mt-1">© 2024 MERCADO SPORT. ELITE PERFORMANCE
+                    GUARANTEED.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-gutter">
+                <a class="font-body-md text-on-primary-container/70 hover:text-secondary transition-colors"
+                    href="#">Terms of Service</a>
+                <a class="font-body-md text-on-primary-container/70 hover:text-secondary transition-colors"
+                    href="#">Privacy Policy</a>
+                <a class="font-body-md text-on-primary-container/70 hover:text-secondary transition-colors"
+                    href="#">Certification Process</a>
+                <a class="font-body-md text-on-primary-container/70 hover:text-secondary transition-colors"
+                    href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Micro-interactions for payment selection
+        const paymentLabels = document.querySelectorAll('label[name="payment-wrapper"]'); // Not set in HTML, using manual selection
+        const radioInputs = document.querySelectorAll('input[name="payment"]');
+
+        radioInputs.forEach(input => {
+            input.closest('label').addEventListener('click', function () {
+                // Reset others
+                radioInputs.forEach(ri => {
+                    const parent = ri.closest('label');
+                    parent.classList.remove('border-primary');
+                    parent.classList.add('border-outline-variant');
+                    parent.querySelector('.absolute div')?.classList.remove('border-4');
+                    parent.querySelector('.absolute div')?.classList.add('border-2');
+                });
+
+                // Highlight this one
+                this.classList.add('border-primary');
+                this.classList.remove('border-outline-variant');
+                this.querySelector('.absolute div')?.classList.add('border-4');
+                this.querySelector('.absolute div')?.classList.remove('border-2');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MERCADO SPORT - Panel de Inspecciones</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d9dadc;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76777b;
+        }
+    </style>
+    <!-- Tailwind Config Verbatim -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9fb",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#81848b",
+                        "on-tertiary-fixed": "#191c22",
+                        "surface": "#f8f9fb",
+                        "on-secondary-container": "#576a00",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#caf300",
+                        "on-surface-variant": "#45474b",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container-highest": "#e1e2e4",
+                        "surface-dim": "#d9dadc",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f0f1f3",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#171e00",
+                        "primary-fixed": "#e2e2e8",
+                        "tertiary-container": "#191c22",
+                        "primary-container": "#1a1c20",
+                        "primary": "#000000",
+                        "secondary": "#536600",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-primary-container": "#838389",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c6c6cc",
+                        "secondary-fixed-dim": "#b0d500",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "surface-variant": "#e1e2e4",
+                        "tertiary-fixed": "#e1e2ea",
+                        "background": "#f8f9fb",
+                        "surface-container": "#edeef0",
+                        "outline-variant": "#c6c6cb",
+                        "outline": "#76777b",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "secondary-container": "#c7ef00",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed-variant": "#45474b",
+                        "surface-tint": "#5d5e63"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-md": "16px",
+                        "stack-sm": "4px",
+                        "margin-desktop": "48px",
+                        "base": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "label-technical": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+    <!-- SIDEBAR (SideNavBar) -->
+    <!-- Applying style_shell_layout, style_bg_color, style_component_shape -->
+    <aside
+        class="hidden md:flex flex-col h-screen w-64 bg-surface-container-low border-r border-outline-variant p-4 gap-stack-md fixed left-0 top-0 z-50">
+        <div class="mb-stack-lg">
+            <h1 class="font-headline-sm text-headline-sm font-bold text-primary">ELITE PANEL</h1>
+            <p class="font-label-technical text-label-technical text-on-surface-variant uppercase tracking-widest">
+                Vendedor Certificado</p>
+        </div>
+        <nav class="flex-1 flex flex-col gap-1">
+            <a class="flex items-center gap-3 p-3 font-label-technical text-label-technical text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg translate-x-0 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+            <a class="flex items-center gap-3 p-3 font-label-technical text-label-technical text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg translate-x-0 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="group">group</span>
+                Usuarios
+            </a>
+            <a class="flex items-center gap-3 p-3 font-label-technical text-label-technical text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg translate-x-0 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="sports_kabaddi">sports_kabaddi</span>
+                Productos
+            </a>
+            <!-- Active State: Inspecciones -->
+            <a class="flex items-center gap-3 p-3 font-label-technical text-label-technical bg-secondary-container text-on-secondary-container font-bold rounded-lg translate-x-0 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="verified"
+                    style="font-variation-settings: 'FILL' 1;">verified</span>
+                Inspecciones
+            </a>
+            <a class="flex items-center gap-3 p-3 font-label-technical text-label-technical text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg translate-x-0 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+                Disputas
+            </a>
+            <a class="flex items-center gap-3 p-3 font-label-technical text-label-technical text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg translate-x-0 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
+                Ajustes
+            </a>
+        </nav>
+        <div class="mt-auto border-t border-outline-variant pt-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary-container rounded-full overflow-hidden border border-outline">
+                <img alt="Avatar"
+                    data-alt="A professional studio portrait of a high-end retail executive with sharp features, lit by clean and focused lighting. The aesthetic is modern and professional, utilizing a neutral gray background to maintain a premium corporate feel. The individual conveys authority and expertise in a luxury sporting goods environment."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHKMWefijVnIL3dp6krzcbY1wLxcmRIOgsVLOJ7-L-I9dV1mJwnFFn2GmF0FbyYfA9EQGNQwGh7Z7tl3ujcaDXYRbwg5oSz83Zja6HIS0n6ShWZvlmpIagDw52JswJ80o8d-rO1iX7nsqmPjsK7e3pAgdUEi1HzY7DKM3WZbbPMu_OJXfTGNruAQ-IAt-RhUv_VMPVvueh26YnFxF14FAe3UGwFamsHts0ict0-pitD3JagvRm4NLVE62bLs14JWl0EHEvYZrwExc" />
+            </div>
+            <div class="overflow-hidden">
+                <p class="font-label-technical text-label-technical text-primary truncate">Admin Root</p>
+                <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Acceso Total</p>
+            </div>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT CANVAS -->
+    <main class="flex-1 md:ml-64 flex flex-col">
+        <!-- TopNavBar - Admin Layout -->
+        <header
+            class="sticky top-0 bg-surface-container-lowest border-b border-outline-variant px-6 md:px-margin-desktop py-4 flex justify-between items-center z-40">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden p-2 text-primary">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+                <h2 class="font-headline-sm text-headline-sm font-black tracking-tighter text-primary">MERCADO SPORT
+                </h2>
+            </div>
+            <div class="flex items-center gap-stack-lg">
+                <div
+                    class="hidden lg:flex bg-surface-container rounded px-3 py-1 items-center gap-2 border border-outline-variant focus-within:border-primary transition-colors">
+                    <span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+                    <input
+                        class="bg-transparent border-none focus:ring-0 font-label-technical text-label-technical w-48"
+                        placeholder="Buscar inspección..." type="text" />
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="text-primary hover:text-secondary transition-colors relative">
+                        <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                        <span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+                    </button>
+                    <button class="text-primary hover:text-secondary transition-colors">
+                        <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- DASHBOARD BODY -->
+        <div class="p-6 md:p-margin-desktop space-y-stack-lg max-w-container-max mx-auto w-full">
+            <!-- Summary Stats Section - Bento Style -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex flex-col justify-between">
+                    <div>
+                        <p class="font-label-technical text-label-technical text-on-surface-variant uppercase mb-1">
+                            Ventas Totales</p>
+                        <h3 class="font-headline-md text-headline-md font-bold text-primary">€142,850.00</h3>
+                    </div>
+                    <div class="mt-4 flex items-center text-secondary font-label-technical text-label-technical">
+                        <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        <span class="ml-1">+12.4% vs mes pasado</span>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex flex-col justify-between">
+                    <div>
+                        <p class="font-label-technical text-label-technical text-on-surface-variant uppercase mb-1">
+                            Comisiones</p>
+                        <div class="flex items-baseline gap-2">
+                            <h3 class="font-headline-md text-headline-md font-bold text-primary">15%</h3>
+                            <span
+                                class="font-label-technical text-label-technical text-on-surface-variant">Standard</span>
+                        </div>
+                    </div>
+                    <button
+                        class="mt-4 w-fit px-4 py-2 bg-primary text-on-primary font-cta text-cta uppercase rounded-sm hover:opacity-80 transition-opacity">
+                        Ajustar Tasa
+                    </button>
+                </div>
+                <div
+                    class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex flex-col justify-between border-l-4 border-l-error">
+                    <div>
+                        <p class="font-label-technical text-label-technical text-on-surface-variant uppercase mb-1">
+                            Disputas Activas</p>
+                        <h3 class="font-headline-md text-headline-md font-bold text-error">04</h3>
+                    </div>
+                    <div
+                        class="mt-4 flex items-center text-on-surface-variant font-label-technical text-label-technical">
+                        <span class="material-symbols-outlined text-sm" data-icon="priority_high">priority_high</span>
+                        <span class="ml-1">2 requieren atención inmediata</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Main View: Inspecciones Pendientes -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+                <div
+                    class="p-6 border-b border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="font-headline-sm text-headline-sm text-primary">Inspecciones Pendientes</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Gestión de calidad y verificación
+                            de equipamiento élite.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-4 py-2 border border-outline-variant font-cta text-cta uppercase flex items-center gap-2 hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filtrar
+                        </button>
+                        <button
+                            class="px-4 py-2 border border-outline-variant font-cta text-cta uppercase flex items-center gap-2 hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Exportar
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-surface-container-low border-b border-outline-variant">
+                            <tr>
+                                <th
+                                    class="px-6 py-4 font-label-technical text-label-technical text-on-surface-variant uppercase tracking-widest">
+                                    Producto</th>
+                                <th
+                                    class="px-6 py-4 font-label-technical text-label-technical text-on-surface-variant uppercase tracking-widest">
+                                    Vendedor</th>
+                                <th
+                                    class="px-6 py-4 font-label-technical text-label-technical text-on-surface-variant uppercase tracking-widest">
+                                    Estado</th>
+                                <th
+                                    class="px-6 py-4 font-label-technical text-label-technical text-on-surface-variant uppercase tracking-widest text-right">
+                                    Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-surface-bright transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 bg-surface-container rounded-sm border border-outline-variant flex-shrink-0 overflow-hidden">
+                                            <img alt="Bicicleta de carbono"
+                                                data-alt="A high-end professional carbon fiber racing bicycle, isolated against a minimalist soft gray background. The lighting is cinematic, highlighting the intricate weave of the carbon frame and the metallic finish of the drivetrain. The shot is precise and technical, embodying the elite sporting aesthetic of the brand."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ9FYo9sRQLp5hj-j_7o9O-CJZkaTwhsKztquS04YrdPbMG1Giiwi-_G9CFwnXycVSaGZgyO6PU9Mhdpwya_FtYWdZNHHYX0nSqgZyMczeq4C4jUT8ar1pV38yRYD1w6rQa6_FXDpX-dejkYRYjEFuF5LALfsNFLWM6AjIdd3qG8Q_Z-0U6LVY-P5kDyuDH-msJXZTK4fOyQ7EMvxCP3StVFnVNw4x87l4K_ndImsgnva-oi59EA1VOguoTiGqpXF2bKxj9KK91U0" />
+                                        </div>
+                                        <div>
+                                            <p class="font-body-md font-bold text-primary leading-tight">Specialized
+                                                S-Works Tarmac SL7</p>
+                                            <p class="font-label-technical text-[11px] text-on-surface-variant">ID:
+                                                #MS-99210</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-secondary text-base"
+                                            data-icon="verified_user">verified_user</span>
+                                        <span class="font-body-md text-on-surface">Marc Pro-Cycling</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+                                            <span
+                                                class="font-label-technical text-label-technical text-secondary font-bold uppercase">En
+                                                Inspección</span>
+                                        </div>
+                                        <div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+                                            <div class="bg-secondary-fixed h-full w-3/4"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-end gap-2">
+                                        <button
+                                            class="p-2 bg-secondary text-on-secondary rounded-sm hover:opacity-90 transition-transform active:scale-95"
+                                            title="Aprobar">
+                                            <span class="material-symbols-outlined"
+                                                data-icon="check_circle">check_circle</span>
+                                        </button>
+                                        <button
+                                            class="p-2 border border-outline-variant text-primary rounded-sm hover:bg-surface-container-high transition-transform active:scale-95"
+                                            title="Reportar Diferencia">
+                                            <span class="material-symbols-outlined"
+                                                data-icon="report_problem">report_problem</span>
+                                        </button>
+                                        <button
+                                            class="p-2 border border-outline-variant text-primary rounded-sm hover:bg-surface-container-high transition-transform active:scale-95"
+                                            title="Contactar">
+                                            <span class="material-symbols-outlined" data-icon="mail">mail</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="hover:bg-surface-bright transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 bg-surface-container rounded-sm border border-outline-variant flex-shrink-0 overflow-hidden">
+                                            <img alt="Set de Golf"
+                                                data-alt="A premium set of chrome-plated professional golf irons arranged in a leather tour bag, set in a bright, modern studio. Soft key lighting reflects off the polished metal surfaces, conveying high-end quality and precision engineering. The overall mood is luxurious and technical, emphasizing performance."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvC8bL9XOrybIffxrSW5v8B6kt6ivV1daikrYGKs98ujSthk-uAy9TNwnop9OrFbS66WMVusXpENeWd1bJTts9FTM1D6cUapNj1Bt1LuBlCXF1HkgCBjCLVpFRLB8BoUOwb_OnNrzy1oNXVG-SLkrEKLp1_dh5-SCCqsemxMJWuUtEFsuQzfdNFb6GHrAhUTeomo9cugytB8iHya1mzVp0T1ua2Mije94TWj3nXl9qauHEazcJNWjUR25t-yvzjjZG_A90EA72rs0" />
+                                        </div>
+                                        <div>
+                                            <p class="font-body-md font-bold text-primary leading-tight">Titleist T100
+                                                Iron Set (3-PW)</p>
+                                            <p class="font-label-technical text-[11px] text-on-surface-variant">ID:
+                                                #MS-88123</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-outline text-base"
+                                            data-icon="person">person</span>
+                                        <span class="font-body-md text-on-surface">Julian S.</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1 text-on-tertiary-container">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-outline"></span>
+                                            <span class="font-label-technical text-label-technical uppercase">Recibido
+                                                (Pendiente)</span>
+                                        </div>
+                                        <div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+                                            <div class="bg-outline h-full w-1/4"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-end gap-2">
+                                        <button
+                                            class="p-2 bg-primary text-on-primary rounded-sm hover:opacity-90 transition-transform active:scale-95"
+                                            title="Aprobar">
+                                            <span class="material-symbols-outlined"
+                                                data-icon="play_arrow">play_arrow</span>
+                                        </button>
+                                        <button
+                                            class="p-2 border border-outline-variant text-primary rounded-sm hover:bg-surface-container-high transition-transform active:scale-95"
+                                            title="Reportar Diferencia">
+                                            <span class="material-symbols-outlined"
+                                                data-icon="report_problem">report_problem</span>
+                                        </button>
+                                        <button
+                                            class="p-2 border border-outline-variant text-primary rounded-sm hover:bg-surface-container-high transition-transform active:scale-95"
+                                            title="Contactar">
+                                            <span class="material-symbols-outlined" data-icon="mail">mail</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Row 3 -->
+                            <tr class="hover:bg-surface-bright transition-colors bg-error-container/10">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 bg-surface-container rounded-sm border border-outline-variant flex-shrink-0 overflow-hidden">
+                                            <img alt="Raqueta de Tenis"
+                                                data-alt="An elite professional tennis racket with a matte black frame and neon stringing, presented in a sharp, high-contrast studio setting. The lighting captures the tension of the strings and the ergonomic grip texture. The visual style is aggressive and high-performance, fitting a luxury athletic marketplace."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjV-UC-YE2FR78Pl6xN44UHIQfgrjfxckws8QgcBp0kbGjNqoDpR8XMGgBXN5kpunXjed_T3PqFisM-3nCvGjpN2TyTDY5RFQg8OmF9PFBpsY-XGnAHSQHFVJduZoucS3ygRyn2T5MqZnEO8PObvzw5TyGmg-rsd4gV25FUz0lDH-Q4Ss2c8-98MP-ISBxhtw8azsPfw42Mz87ggtGzpipDp9bpzc-D0kSJ8ka9MGKqn3s0EQwSExHAt0_wzft1UCtST3u9-J3rmk" />
+                                        </div>
+                                        <div>
+                                            <p class="font-body-md font-bold text-primary leading-tight">Wilson Pro
+                                                Staff RF97 v13</p>
+                                            <p class="font-label-technical text-[11px] text-error font-bold italic">
+                                                DISPUTA ABIERTA</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-error text-base"
+                                            data-icon="warning">warning</span>
+                                        <span class="font-body-md text-on-surface">Tennis World BC</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1 text-error">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-error"></span>
+                                            <span
+                                                class="font-label-technical text-label-technical uppercase font-bold">Reportado
+                                                (MS)</span>
+                                        </div>
+                                        <div class="w-full bg-error-container h-1 rounded-full overflow-hidden">
+                                            <div class="bg-error h-full w-full"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-end gap-2">
+                                        <button
+                                            class="px-4 py-2 bg-error text-on-error font-cta text-cta uppercase rounded-sm hover:opacity-90 transition-transform active:scale-95">
+                                            Resolver
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Row 4 -->
+                            <tr class="hover:bg-surface-bright transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-12 h-12 bg-surface-container rounded-sm border border-outline-variant flex-shrink-0 overflow-hidden">
+                                            <img alt="Zapatillas"
+                                                data-alt="A pair of limited edition professional carbon-plate running shoes, shown in a clean, minimalist architectural setting with hard shadows and bright highlights. The vibrant colors of the shoes pop against the monochromatic background, emphasizing their technical and elite nature. The mood is high-fidelity and contemporary."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRsrdpBkLV7G_N6ujLtX6ULFPPK2CXscfRghXxGgd8pIDin-8TlEu5Qblts3JQPPuYRkAJKR-uQt4pD6yBXXR5KcCLrDCVbopVT3t2IS7Car6vmy3iGu-MHI76a7SOOXdEc8WxQMLj74tFxmdpeBH5Vm6NAaeXcQn_d8Wz4Udpm4SOp5t7veDYbxv9xKchFl0yxXSj6f3BeGylMAazljZPChZIoUh6O4YHEo11qoaQl0P4sTYfoJJ5z0cYCYV8R7Y1v-832zMrHSg" />
+                                        </div>
+                                        <div>
+                                            <p class="font-body-md font-bold text-primary leading-tight">Nike Alphafly
+                                                Next% 2</p>
+                                            <p class="font-label-technical text-[11px] text-on-surface-variant">ID:
+                                                #MS-77004</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-secondary text-base"
+                                            data-icon="verified_user">verified_user</span>
+                                        <span class="font-body-md text-on-surface">Store Elite Mad</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1 text-on-surface-variant">
+                                        <div class="flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-base"
+                                                data-icon="local_shipping">local_shipping</span>
+                                            <span class="font-label-technical text-label-technical uppercase">En
+                                                Tránsito a MS</span>
+                                        </div>
+                                        <div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+                                            <div class="bg-primary h-full w-[15%]"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-end gap-2">
+                                        <button
+                                            class="px-4 py-2 border border-outline-variant font-cta text-cta uppercase text-primary hover:bg-surface-container transition-colors">
+                                            Rastrear
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div
+                    class="p-4 border-t border-outline-variant bg-surface-container-low flex justify-between items-center">
+                    <p class="font-label-technical text-label-technical text-on-surface-variant">Mostrando 4 de 12
+                        inspecciones activas</p>
+                    <div class="flex gap-1">
+                        <button
+                            class="w-8 h-8 flex items-center justify-center border border-outline-variant bg-surface-container-lowest hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+                        </button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary font-label-technical text-label-technical">1</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center border border-outline-variant bg-surface-container-lowest hover:bg-surface-container transition-colors font-label-technical text-label-technical">2</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center border border-outline-variant bg-surface-container-lowest hover:bg-surface-container transition-colors font-label-technical text-label-technical">3</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center border border-outline-variant bg-surface-container-lowest hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined text-sm"
+                                data-icon="chevron_right">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- Certification Status & Logs - Small Bento Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 bg-secondary-container text-on-secondary-container rounded-sm">
+                            <span class="material-symbols-outlined" data-icon="security">security</span>
+                        </div>
+                        <h4 class="font-headline-sm text-headline-sm text-primary">Protocolo de Verificación</h4>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-secondary text-sm mt-1"
+                                data-icon="check_circle">check_circle</span>
+                            <div class="font-body-md text-on-surface-variant">
+                                <span class="font-bold text-primary">Autenticidad:</span> Verificación de números de
+                                serie con bases de datos del fabricante.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-secondary text-sm mt-1"
+                                data-icon="check_circle">check_circle</span>
+                            <div class="font-body-md text-on-surface-variant">
+                                <span class="font-bold text-primary">Integridad Estructural:</span> Escaneo de fisuras
+                                en carbono y fatiga de materiales.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-outline text-sm mt-1"
+                                data-icon="circle">circle</span>
+                            <div class="font-body-md text-on-surface-variant">
+                                <span class="font-bold text-primary">Reporte Fotográfico:</span> Documentación en 360
+                                grados de cada imperfección encontrada.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div
+                    class="bg-tertiary-container text-on-tertiary border border-outline rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">Monitor del Sistema</h4>
+                        <p
+                            class="font-label-technical text-label-technical text-on-tertiary-container uppercase tracking-widest mb-4">
+                            Actividad en Tiempo Real</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-technical text-[12px] opacity-80">
+                                <span>14:32 - Inspección #MS-99210 Iniciada</span>
+                                <span class="text-secondary-fixed">Live</span>
+                            </div>
+                            <div class="flex justify-between font-label-technical text-[12px] opacity-80">
+                                <span>14:15 - Etiqueta de Envío Generada (#8812)</span>
+                                <span>Ok</span>
+                            </div>
+                            <div class="flex justify-between font-label-technical text-[12px] opacity-80">
+                                <span>13:58 - Pago Conciliado por Admin</span>
+                                <span>Ok</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-outline flex justify-between items-center">
+                        <span class="font-label-technical text-label-technical">Latencia de Red: 24ms</span>
+                        <div
+                            class="w-3 h-3 bg-secondary-fixed rounded-full shadow-[0_0_8px_rgba(202,243,0,0.8)] animate-pulse">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Footer (Admin Context) -->
+        <!-- Applying style_bg_color, style_separation_logic, style_shell_layout -->
+        <footer
+            class="bg-primary border-t-4 border-secondary px-margin-desktop py-stack-lg flex flex-col md:flex-row justify-between items-center w-full gap-gutter text-on-primary">
+            <div class="flex flex-col items-center md:items-start">
+                <h2 class="font-headline-sm text-headline-sm font-black mb-2">MERCADO SPORT</h2>
+                <p class="font-label-technical text-label-technical uppercase tracking-tighter opacity-80">© 2024
+                    MERCADO SPORT. PRECISIÓN EN ALTO RENDIMIENTO.</p>
+            </div>
+            <nav class="flex gap-gutter">
+                <a class="font-label-technical text-label-technical text-on-primary-container hover:text-on-primary transition-colors"
+                    href="#">Certificación</a>
+                <a class="font-label-technical text-label-technical text-on-primary-container hover:text-on-primary transition-colors"
+                    href="#">Términos</a>
+                <a class="font-label-technical text-label-technical text-on-primary-container hover:text-on-primary transition-colors"
+                    href="#">Ayuda</a>
+                <a class="font-label-technical text-label-technical text-secondary-fixed underline" href="#">Soporte
+                    Admin</a>
+            </nav>
+        </footer>
+    </main>
+    <!-- Interactive Layer: Notification Toast (Micro-interaction) -->
+    <div class="fixed bottom-8 right-8 bg-surface-container-highest border-l-4 border-secondary px-6 py-4 shadow-2xl translate-y-24 opacity-0 transition-all duration-500 z-[100] flex items-center gap-4"
+        id="toast">
+        <span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+        <div>
+            <p class="font-label-technical text-label-technical font-bold text-primary uppercase">Inspección Actualizada
+            </p>
+            <p class="font-body-md text-on-surface-variant text-sm">El estado se ha sincronizado correctamente.</p>
+        </div>
+    </div>
+    <script>
+        // Simple micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+
+</html>

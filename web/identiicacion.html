@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .step-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .hidden-step {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .active-step {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8ea",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9fb",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed": "#191c22",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "on-primary-container": "#838389",
+                        "secondary-container": "#c7ef00",
+                        "surface-tint": "#5d5e63",
+                        "primary": "#000000",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-surface-variant": "#45474b",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#81848b",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#e2e2e8",
+                        "primary-container": "#1a1c20",
+                        "on-secondary-fixed": "#171e00",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "outline-variant": "#c6c6cb",
+                        "secondary": "#536600",
+                        "on-secondary-container": "#576a00",
+                        "secondary-fixed-dim": "#b0d500",
+                        "outline": "#76777b",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fb",
+                        "on-primary-fixed-variant": "#45474b",
+                        "inverse-primary": "#c6c6cc",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-container": "#191c22",
+                        "surface-variant": "#e1e2e4",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9fb",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadc",
+                        "surface-container": "#edeef0",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#caf300",
+                        "tertiary-fixed": "#e1e2ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "4px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "label-technical": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md">
+    <!-- Header (No Nav Shell as per Transactional Rule) -->
+    <header
+        class="w-full bg-surface border-b border-outline-variant py-base px-margin-mobile md:px-margin-desktop sticky top-0 z-50">
+        <div class="max-w-container-max mx-auto flex justify-between items-center">
+            <h1 class="font-display-lg text-headline-sm md:text-display-lg tracking-tighter text-primary">MERCADO SPORT
+            </h1>
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary"
+                    style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                <span class="font-label-technical text-label-technical text-on-surface-variant uppercase">Verificación
+                    de Vendedor</span>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+        <!-- Progress Stepper -->
+        <nav aria-label="Progress" class="mb-stack-lg flex justify-between items-center relative">
+            <div class="absolute top-1/2 left-0 w-full h-0.5 bg-surface-container-highest -z-10 -translate-y-1/2"></div>
+            <div class="absolute top-1/2 left-0 w-0 h-0.5 bg-secondary -z-10 -translate-y-1/2 transition-all duration-500"
+                id="progress-bar"></div>
+            <!-- Step Indicators -->
+            <div class="flex flex-col items-center gap-2 bg-background px-2">
+                <div class="w-8 h-8 rounded-full border-2 border-primary flex items-center justify-center bg-primary text-white transition-colors duration-300"
+                    id="step-dot-1">
+                    <span class="font-label-technical">01</span>
+                </div>
+                <span
+                    class="hidden md:block font-label-technical text-[10px] uppercase tracking-wider text-primary">Identidad</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 bg-background px-2">
+                <div class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center bg-surface transition-colors duration-300"
+                    id="step-dot-2">
+                    <span class="font-label-technical">02</span>
+                </div>
+                <span
+                    class="hidden md:block font-label-technical text-[10px] uppercase tracking-wider text-outline">Bancario</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 bg-background px-2">
+                <div class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center bg-surface transition-colors duration-300"
+                    id="step-dot-3">
+                    <span class="font-label-technical">03</span>
+                </div>
+                <span
+                    class="hidden md:block font-label-technical text-[10px] uppercase tracking-wider text-outline">Contacto</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 bg-background px-2">
+                <div class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center bg-surface transition-colors duration-300"
+                    id="step-dot-4">
+                    <span class="font-label-technical">04</span>
+                </div>
+                <span
+                    class="hidden md:block font-label-technical text-[10px] uppercase tracking-wider text-outline">Finalizar</span>
+            </div>
+        </nav>
+        <!-- Form Container -->
+        <div class="bg-surface border border-outline-variant p-stack-md md:p-stack-lg shadow-sm">
+            <!-- STEP 1: ID Upload -->
+            <section class="step-transition active-step" id="step-1">
+                <div class="mb-stack-md">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-1">Carga de Identificación</h2>
+                    <p class="text-on-surface-variant text-body-md">Para garantizar la seguridad de nuestra comunidad,
+                        necesitamos validar tu INE o Pasaporte vigente.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-stack-lg">
+                    <!-- Front ID -->
+                    <div class="space-y-stack-sm">
+                        <label
+                            class="font-label-technical text-label-technical uppercase tracking-widest text-on-surface-variant">INE
+                            Frontal</label>
+                        <div
+                            class="border-2 border-dashed border-outline-variant hover:border-primary transition-colors h-48 flex flex-col items-center justify-center cursor-pointer bg-surface-container-low group relative overflow-hidden">
+                            <input accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" type="file" />
+                            <span
+                                class="material-symbols-outlined text-4xl text-outline group-hover:text-primary mb-2">add_a_photo</span>
+                            <p class="font-label-technical text-[11px] text-outline">CLICK PARA SUBIR</p>
+                        </div>
+                    </div>
+                    <!-- Back ID -->
+                    <div class="space-y-stack-sm">
+                        <label
+                            class="font-label-technical text-label-technical uppercase tracking-widest text-on-surface-variant">INE
+                            Reverso</label>
+                        <div
+                            class="border-2 border-dashed border-outline-variant hover:border-primary transition-colors h-48 flex flex-col items-center justify-center cursor-pointer bg-surface-container-low group relative overflow-hidden">
+                            <input accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" type="file" />
+                            <span
+                                class="material-symbols-outlined text-4xl text-outline group-hover:text-primary mb-2">add_a_photo</span>
+                            <p class="font-label-technical text-[11px] text-outline">CLICK PARA SUBIR</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-primary-container p-stack-md flex gap-stack-md items-start mb-stack-lg">
+                    <div class="bg-secondary-container p-2">
+                        <span
+                            class="material-symbols-outlined text-on-secondary-container">face_retouching_natural</span>
+                    </div>
+                    <div>
+                        <h3 class="font-cta text-cta text-on-primary-fixed-variant mb-1 uppercase">Selfie con
+                            Identificación</h3>
+                        <p class="text-body-md text-on-primary-container leading-tight mb-stack-md">Sostén tu
+                            identificación junto a tu rostro. Asegúrate de que los datos de la ID y tu cara sean
+                            perfectamente legibles.</p>
+                        <div class="flex gap-4 items-center">
+                            <div class="w-24 h-24 bg-surface border border-outline-variant shrink-0 overflow-hidden">
+                                <img alt="Example Selfie" class="w-full h-full object-cover grayscale opacity-50"
+                                    data-alt="A detailed instructional diagram showing a person holding a national ID card next to their face for identification purposes. The lighting is neutral and studio-like, focusing on clarity and professional verification aesthetics. The overall tone is high-tech and secure, emphasizing safety and authenticity in a high-end sports marketplace context."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcl_jhUGSLA5qZF67bkPwJtS7yOSa-iAN3TUJs3dT63nmmkyjvUTXQbkg3n7URPtWdF61Lr5nO6iRktF8LUDoyeKjQDM8AH6oelSBZV8NljXe3fEaBUZhoeSmVqh2jal8hX0al577CcClU_iMW5TdyD0NaFDmi7XYbFtaK8MDIKpPPbi1lQO4BrRSrj3hlyh7ekVwknpaUvC2bmPzMoAHBEqmVpnL7dh1OuIidgxVQUUZfNLDUHgvBSwY1QiNS4L8A_P5jQWRYWSE" />
+                            </div>
+                            <button
+                                class="flex items-center gap-2 border-2 border-primary px-4 py-2 font-cta text-cta uppercase hover:bg-primary hover:text-white transition-all">
+                                <span class="material-symbols-outlined">camera</span>
+                                Capturar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button
+                        class="bg-primary text-white px-stack-lg py-4 font-cta text-cta uppercase tracking-widest hover:bg-on-surface-variant transition-all flex items-center gap-2"
+                        onclick="goToStep(2)">
+                        Siguiente Paso
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </section>
+            <!-- STEP 2: Bank Info -->
+            <section class="step-transition hidden-step" id="step-2">
+                <div class="mb-stack-md">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-1">Información de Depósito</h2>
+                    <p class="text-on-surface-variant text-body-md">¿A dónde enviaremos tus ganancias? Asegúrate de que
+                        la cuenta esté a tu nombre.</p>
+                </div>
+                <div class="space-y-stack-md mb-stack-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                        <div class="space-y-stack-sm">
+                            <label
+                                class="font-label-technical text-label-technical uppercase tracking-widest text-on-surface-variant">Institución
+                                Bancaria</label>
+                            <select
+                                class="w-full border-outline-variant focus:border-primary focus:ring-0 font-body-md py-3 px-4 bg-surface-container-low">
+                                <option>Selecciona un banco</option>
+                                <option>BBVA México</option>
+                                <option>Santander</option>
+                                <option>Citibanamex</option>
+                                <option>Banorte</option>
+                                <option>HSBC</option>
+                            </select>
+                        </div>
+                        <div class="space-y-stack-sm">
+                            <label
+                                class="font-label-technical text-label-technical uppercase tracking-widest text-on-surface-variant">CLABE
+                                (18 dígitos)</label>
+                            <input
+                                class="w-full border-outline-variant focus:border-primary focus:ring-0 font-label-technical py-3 px-4 bg-surface-container-low tracking-[0.2em]"
+                                placeholder="0000 0000 0000 0000 00" type="text" />
+                        </div>
+                    </div>
+                    <div class="space-y-stack-sm">
+                        <label
+                            class="font-label-technical text-label-technical uppercase tracking-widest text-on-surface-variant">Titular
+                            de la Cuenta</label>
+                        <input
+                            class="w-full border-outline-variant focus:border-primary focus:ring-0 font-body-md py-3 px-4 bg-surface-container-low"
+                            placeholder="Nombre completo como aparece en tu estado de cuenta" type="text" />
+                    </div>
+                </div>
+                <div class="bg-surface-container-high p-stack-md border-l-4 border-primary mb-stack-lg">
+                    <p class="font-label-technical text-[12px] text-on-surface-variant leading-relaxed">
+                        <span class="font-bold">VERIFICACIÓN CRÍTICA:</span> El nombre del titular de la cuenta bancaria
+                        DEBE coincidir exactamente con el nombre en la identificación oficial proporcionada en el paso
+                        anterior.
+                    </p>
+                </div>
+                <div class="flex justify-between">
+                    <button
+                        class="text-primary px-stack-lg py-4 font-cta text-cta uppercase tracking-widest hover:underline flex items-center gap-2"
+                        onclick="goToStep(1)">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Regresar
+                    </button>
+                    <button
+                        class="bg-primary text-white px-stack-lg py-4 font-cta text-cta uppercase tracking-widest hover:bg-on-surface-variant transition-all flex items-center gap-2"
+                        onclick="goToStep(3)">
+                        Siguiente Paso
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+            </section>
+            <!-- STEP 3: Phone Validation -->
+            <section class="step-transition hidden-step" id="step-3">
+                <div class="mb-stack-md text-center">
+                    <span class="material-symbols-outlined text-6xl text-secondary mb-base">phonelink_ring</span>
+                    <h2 class="font-headline-md text-headline-md text-primary mb-1">Verifica tu Número</h2>
+                    <p class="text-on-surface-variant text-body-md max-w-md mx-auto">Enviamos un código de seguridad de
+                        6 dígitos a tu teléfono para asegurar que tú eres quien controla la cuenta.</p>
+                </div>
+                <div class="max-w-xs mx-auto mb-stack-lg">
+                    <div class="space-y-stack-sm mb-stack-md">
+                        <label
+                            class="font-label-technical text-label-technical uppercase tracking-widest text-on-surface-variant text-center block">Número
+                            de Teléfono</label>
+                        <div class="flex gap-2">
+                            <span
+                                class="bg-surface-container-high border border-outline-variant flex items-center px-4 font-label-technical">+52</span>
+                            <input
+                                class="flex-1 border-outline-variant focus:border-primary focus:ring-0 font-body-md py-3 px-4 bg-surface-container-low"
+                                placeholder="55 1234 5678" type="tel" />
+                        </div>
+                    </div>
+                    <div class="space-y-stack-sm" id="sms-block">
+                        <label
+                            class="font-label-technical text-label-technical uppercase tracking-widest text-on-surface-variant text-center block">Código
+                            SMS</label>
+                        <div class="flex justify-between gap-2">
+                            <input
+                                class="w-12 h-14 border-2 border-outline-variant text-center font-headline-md text-primary focus:border-secondary focus:ring-0 bg-surface"
+                                maxlength="1" type="text" />
+                            <input
+                                class="w-12 h-14 border-2 border-outline-variant text-center font-headline-md text-primary focus:border-secondary focus:ring-0 bg-surface"
+                                maxlength="1" type="text" />
+                            <input
+                                class="w-12 h-14 border-2 border-outline-variant text-center font-headline-md text-primary focus:border-secondary focus:ring-0 bg-surface"
+                                maxlength="1" type="text" />
+                            <input
+                                class="w-12 h-14 border-2 border-outline-variant text-center font-headline-md text-primary focus:border-secondary focus:ring-0 bg-surface"
+                                maxlength="1" type="text" />
+                            <input
+                                class="w-12 h-14 border-2 border-outline-variant text-center font-headline-md text-primary focus:border-secondary focus:ring-0 bg-surface"
+                                maxlength="1" type="text" />
+                            <input
+                                class="w-12 h-14 border-2 border-outline-variant text-center font-headline-md text-primary focus:border-secondary focus:ring-0 bg-surface"
+                                maxlength="1" type="text" />
+                        </div>
+                        <button
+                            class="w-full mt-stack-md font-label-technical text-[11px] text-secondary uppercase tracking-widest hover:underline">Reenviar
+                            código en 00:59</button>
+                    </div>
+                </div>
+                <div class="flex justify-between">
+                    <button
+                        class="text-primary px-stack-lg py-4 font-cta text-cta uppercase tracking-widest hover:underline flex items-center gap-2"
+                        onclick="goToStep(2)">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Regresar
+                    </button>
+                    <button
+                        class="bg-primary text-white px-stack-lg py-4 font-cta text-cta uppercase tracking-widest hover:bg-on-surface-variant transition-all flex items-center gap-2"
+                        onclick="goToStep(4)">
+                        Verificar Celular
+                    </button>
+                </div>
+            </section>
+            <!-- STEP 4: Terms & Finalize -->
+            <section class="step-transition hidden-step" id="step-4">
+                <div class="mb-stack-md">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-1">Casi terminamos</h2>
+                    <p class="text-on-surface-variant text-body-md">Por último, revisa y acepta nuestras políticas de
+                        venta de alto rendimiento.</p>
+                </div>
+                <div
+                    class="border border-outline-variant bg-surface-container-low p-stack-md h-64 overflow-y-scroll mb-stack-lg text-on-surface-variant font-label-technical text-[12px] space-y-4">
+                    <p class="font-bold text-on-surface">1. CERTIFICACIÓN DE PRODUCTO</p>
+                    <p>Todo equipo listado en MERCADO SPORT debe pasar por nuestro proceso de certificación de 12
+                        puntos. El vendedor se compromete a enviar fotos reales y reportar cualquier detalle técnico o
+                        estético.</p>
+                    <p class="font-bold text-on-surface">2. COMISIONES Y PAGOS</p>
+                    <p>Mercado Sport retiene una comisión del 12% por cada venta exitosa. Los pagos se liberan a la
+                        cuenta CLABE registrada 48 horas después de que el comprador confirma la recepción del equipo.
+                    </p>
+                    <p class="font-bold text-on-surface">3. LOGÍSTICA DE ENVÍO</p>
+                    <p>El vendedor tiene 24 horas hábiles para realizar el despacho del producto una vez confirmada la
+                        venta. Mercado Sport proporciona la guía de envío asegurada.</p>
+                    <p>Al continuar, confirmas que toda la información proporcionada es verídica y que aceptas ser
+                        sometido a una auditoría de identidad si nuestro sistema de seguridad lo requiere.</p>
+                </div>
+                <div class="flex items-start gap-3 mb-stack-lg">
+                    <div class="flex items-center h-5">
+                        <input
+                            class="h-5 w-5 rounded border-outline-variant text-primary focus:ring-secondary cursor-pointer"
+                            id="terms" type="checkbox" />
+                    </div>
+                    <label class="text-body-md text-on-surface select-none cursor-pointer" for="terms">
+                        He leído y acepto los <a class="text-secondary font-bold underline" href="#">Términos y
+                            Condiciones</a> del Programa de Vendedores de Elite.
+                    </label>
+                </div>
+                <div class="flex justify-between">
+                    <button
+                        class="text-primary px-stack-lg py-4 font-cta text-cta uppercase tracking-widest hover:underline flex items-center gap-2"
+                        onclick="goToStep(3)">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Regresar
+                    </button>
+                    <button
+                        class="bg-secondary text-on-secondary-fixed px-stack-lg py-4 font-cta text-cta uppercase tracking-widest hover:bg-secondary-fixed-dim transition-all flex items-center gap-2">
+                        Enviar para Revisión
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+        <!-- Security Badge Overlay -->
+        <div
+            class="mt-stack-lg flex flex-col md:flex-row items-center justify-between gap-gutter border-t border-outline-variant pt-stack-md">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary-container p-3">
+                    <span class="material-symbols-outlined text-secondary"
+                        style="font-variation-settings: 'FILL' 1;">lock</span>
+                </div>
+                <div class="text-left">
+                    <p class="font-label-technical text-label-technical uppercase tracking-widest text-primary">
+                        Encriptación 256-bit AES</p>
+                    <p class="text-[11px] text-on-surface-variant font-body-md">Tus datos personales están protegidos
+                        bajo estándares bancarios internacionales.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 grayscale opacity-40">
+                <span class="material-symbols-outlined text-4xl">security</span>
+                <span class="material-symbols-outlined text-4xl">verified</span>
+                <span class="material-symbols-outlined text-4xl">gpp_maybe</span>
+            </div>
+        </div>
+    </main>
+    <!-- Simple Footer for Transactional Page -->
+    <footer class="w-full bg-primary-container py-stack-md px-margin-mobile md:px-margin-desktop mt-stack-lg">
+        <div
+            class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center text-on-primary-container font-label-technical text-[10px] tracking-widest uppercase">
+            <p>© 2024 MERCADO SPORT. ELITE PERFORMANCE GUARANTEED.</p>
+            <div class="flex gap-stack-md mt-4 md:mt-0">
+                <a class="hover:text-secondary transition-colors" href="#">Aviso de Privacidad</a>
+                <a class="hover:text-secondary transition-colors" href="#">Soporte Técnico</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function goToStep(stepNumber) {
+            // Hide all steps
+            for (let i = 1; i <= 4; i++) {
+                const step = document.getElementById(`step-${i}`);
+                const dot = document.getElementById(`step-dot-${i}`);
+                step.classList.remove('active-step');
+                step.classList.add('hidden-step');
+
+                // Update dots visual state
+                if (i < stepNumber) {
+                    dot.classList.add('bg-secondary', 'border-secondary', 'text-white');
+                    dot.classList.remove('bg-primary', 'border-primary', 'bg-surface', 'border-outline-variant');
+                    dot.innerHTML = `<span class="material-symbols-outlined text-white text-sm">check</span>`;
+                } else if (i === stepNumber) {
+                    dot.classList.add('bg-primary', 'border-primary', 'text-white');
+                    dot.classList.remove('bg-secondary', 'border-secondary', 'bg-surface', 'border-outline-variant');
+                    dot.innerHTML = `<span class="font-label-technical">0${i}</span>`;
+                } else {
+                    dot.classList.add('bg-surface', 'border-outline-variant');
+                    dot.classList.remove('bg-primary', 'border-primary', 'bg-secondary', 'border-secondary', 'text-white');
+                    dot.innerHTML = `<span class="font-label-technical">0${i}</span>`;
+                }
+            }
+
+            // Show target step
+            const targetStep = document.getElementById(`step-${stepNumber}`);
+            targetStep.classList.remove('hidden-step');
+            targetStep.classList.add('active-step');
+
+            // Update Progress Bar width
+            const progress = document.getElementById('progress-bar');
+            const widths = ['0%', '33.33%', '66.66%', '100%'];
+            progress.style.width = widths[stepNumber - 1];
+
+            // Scroll to top of form
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Auto-advance for OTP inputs (simple UI logic)
+        const otpInputs = document.querySelectorAll('#sms-block input');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('keyup', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

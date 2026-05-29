@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MERCADO SPORT | Admin Root</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#c7ef00",
+                        "secondary": "#536600",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c6c6cc",
+                        "tertiary-container": "#191c22",
+                        "surface-container": "#edeef0",
+                        "primary": "#000000",
+                        "on-primary-container": "#838389",
+                        "surface-bright": "#f8f9fb",
+                        "primary-fixed": "#e2e2e8",
+                        "surface-container-low": "#f3f4f6",
+                        "on-secondary-container": "#576a00",
+                        "tertiary-fixed": "#e1e2ea",
+                        "secondary-fixed": "#caf300",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "outline": "#76777b",
+                        "on-tertiary-container": "#81848b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-variant": "#e1e2e4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#191c22",
+                        "on-primary-fixed-variant": "#45474b",
+                        "tertiary": "#000000",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#1a1c20",
+                        "surface-container-high": "#e7e8ea",
+                        "primary-container": "#1a1c20",
+                        "surface-tint": "#5d5e63",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c6c6cb",
+                        "surface-dim": "#d9dadc",
+                        "background": "#f8f9fb",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#171e00",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e1e2e4",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#45474b",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#b0d500",
+                        "surface": "#f8f9fb",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "4px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-technical": ["JetBrains Mono"],
+                        "display-lg": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background">
+    <div class="flex h-screen overflow-hidden">
+        <!-- SideNavBar Component -->
+        <aside
+            class="hidden md:flex flex-col h-full p-4 gap-stack-md bg-surface-container-low dark:bg-tertiary-container h-screen w-64 border-r border-outline-variant dark:border-outline shrink-0">
+            <div class="mb-6">
+                <h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-tertiary-fixed">ELITE
+                    PANEL</h1>
+                <p class="font-label-technical text-label-technical text-on-surface-variant uppercase tracking-wider">
+                    Vendedor Certificado</p>
+            </div>
+            <nav class="flex-1 flex flex-col gap-1">
+                <a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-lg transition-transform translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-technical text-label-technical">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="font-label-technical text-label-technical">Users</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">sports_kabaddi</span>
+                    <span class="font-label-technical text-label-technical">Equipamiento</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">package_2</span>
+                    <span class="font-label-technical text-label-technical">Pedidos</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">verified</span>
+                    <span class="font-label-technical text-label-technical">Inspecciones</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">gavel</span>
+                    <span class="font-label-technical text-label-technical">Disputas</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">payments</span>
+                    <span class="font-label-technical text-label-technical">Pagos</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all translate-x-0 active:translate-x-1"
+                    href="#">
+                    <span class="material-symbols-outlined">settings_applications</span>
+                    <span class="font-label-technical text-label-technical">Ajustes</span>
+                </a>
+            </nav>
+            <button
+                class="w-full py-4 bg-primary text-on-primary font-cta text-cta uppercase tracking-widest rounded-lg mt-auto hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-300">
+                Publicar Equipo
+            </button>
+            <div class="mt-6 flex items-center gap-3 p-2">
+                <div
+                    class="w-10 h-10 bg-surface-container-highest rounded-full overflow-hidden border border-outline-variant">
+                    <img alt="Admin" class="w-full h-full object-cover"
+                        data-alt="Close up professional portrait of a tech executive in a clean, modern studio setting. High-key lighting with neutral gray tones and subtle soft shadows creates a premium, expert atmosphere. The subject is wearing a high-performance minimalist athletic jacket in charcoal black, aligning with the elite sports brand identity."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2BDPOOOXQdgO1IebVNa0WJb6cF5z6HdVGLcEPb0Nn61cI4owZLfaiLa3MBQs9DylnYTO6iDTYNFdPzS8LpoKgswxh7RC_vWQdeF7ump6-b2BeFGLcZXDNORLlU-2wo16_kj9w1Ys1mwA4aTExIhHj4UP7yYRa_vLmzWoS1UiK_lgYxKxpXUjA64aoIE8YaCPiD2JQJKsiHNIYU_Oxn5-d7B_Y_LWty6HG4ovOvYZkrWNCR20bScHZKhgZIzaFHrxls_N8YI-karg" />
+                </div>
+                <div class="overflow-hidden">
+                    <p class="font-label-technical text-label-technical font-bold truncate">Alex Root</p>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Super Admin</p>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Canvas -->
+        <main class="flex-1 overflow-y-auto bg-background">
+            <!-- Top Bar -->
+            <header
+                class="flex items-center justify-between px-margin-desktop py-6 bg-surface-container-lowest border-b border-outline-variant">
+                <div class="flex items-center gap-4 w-1/2">
+                    <div class="relative w-full max-w-md">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                        <input
+                            class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-0 rounded-lg font-body-md text-body-md transition-all"
+                            placeholder="Search orders, serial numbers, users..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary transition-colors">notifications</span>
+                        <span
+                            class="absolute -top-1 -right-1 w-4 h-4 bg-secondary-fixed text-on-secondary-fixed text-[10px] flex items-center justify-center font-bold rounded-full">4</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant rounded hover:bg-surface-container transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-primary"
+                            style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                        <span class="font-label-technical text-label-technical">ADMIN_SESSION</span>
+                    </div>
+                </div>
+            </header>
+            <div class="p-margin-desktop space-y-stack-lg max-w-container-max mx-auto">
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-lg">
+                        <p class="font-label-technical text-label-technical text-on-surface-variant uppercase">Total
+                            Sales Volume</p>
+                        <h2 class="font-headline-md text-headline-md text-primary mt-2">€1,284,500</h2>
+                        <div class="flex items-center gap-1 text-secondary font-bold mt-1 text-sm">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            <span>+12.4%</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-lg">
+                        <p class="font-label-technical text-label-technical text-on-surface-variant uppercase">Active
+                            Users</p>
+                        <h2 class="font-headline-md text-headline-md text-primary mt-2">42,903</h2>
+                        <div class="flex items-center gap-1 text-secondary font-bold mt-1 text-sm">
+                            <span class="material-symbols-outlined text-sm">group</span>
+                            <span>+451 today</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-lg">
+                        <p class="font-label-technical text-label-technical text-on-surface-variant uppercase">Pending
+                            Inspections</p>
+                        <h2 class="font-headline-md text-headline-md text-primary mt-2">156</h2>
+                        <div class="flex items-center gap-1 text-error font-bold mt-1 text-sm">
+                            <span class="material-symbols-outlined text-sm">timer</span>
+                            <span>48h avg. wait</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-lg">
+                        <p class="font-label-technical text-label-technical text-on-surface-variant uppercase">Open
+                            Disputes</p>
+                        <h2 class="font-headline-md text-headline-md text-primary mt-2">12</h2>
+                        <div class="flex items-center gap-1 text-primary-fixed-dim font-bold mt-1 text-sm">
+                            <span class="material-symbols-outlined text-sm">priority_high</span>
+                            <span>Critical focus</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                    <!-- Chart Section -->
+                    <div class="lg:col-span-2 space-y-stack-md">
+                        <div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-lg">
+                            <div class="flex items-center justify-between mb-8">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm">Revenue &amp; Performance</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant">Transaction volume per
+                                        month across all categories.</p>
+                                </div>
+                                <select
+                                    class="bg-surface-container-low border-outline-variant text-label-technical font-label-technical px-4 py-2 rounded">
+                                    <option>Last 6 Months</option>
+                                    <option>Last Year</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end justify-between h-64 gap-4 px-2">
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <div class="w-full bg-surface-container-highest rounded-t hover:bg-secondary transition-colors cursor-pointer chart-bar"
+                                        style="height: 60%;"></div>
+                                    <span class="font-label-technical text-[10px] uppercase">Jan</span>
+                                </div>
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <div class="w-full bg-surface-container-highest rounded-t hover:bg-secondary transition-colors cursor-pointer chart-bar"
+                                        style="height: 45%;"></div>
+                                    <span class="font-label-technical text-[10px] uppercase">Feb</span>
+                                </div>
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <div class="w-full bg-surface-container-highest rounded-t hover:bg-secondary transition-colors cursor-pointer chart-bar"
+                                        style="height: 85%;"></div>
+                                    <span class="font-label-technical text-[10px] uppercase">Mar</span>
+                                </div>
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <div class="w-full bg-surface-container-highest rounded-t hover:bg-secondary transition-colors cursor-pointer chart-bar"
+                                        style="height: 70%;"></div>
+                                    <span class="font-label-technical text-[10px] uppercase">Apr</span>
+                                </div>
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <div class="w-full bg-secondary rounded-t hover:bg-secondary-fixed transition-colors cursor-pointer chart-bar"
+                                        style="height: 100%;"></div>
+                                    <span
+                                        class="font-label-technical text-[10px] uppercase font-bold text-primary">May</span>
+                                </div>
+                                <div class="flex-1 flex flex-col items-center gap-2">
+                                    <div class="w-full bg-surface-container-highest rounded-t hover:bg-secondary transition-colors cursor-pointer chart-bar"
+                                        style="height: 20%;"></div>
+                                    <span class="font-label-technical text-[10px] uppercase">Jun</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Recent Activity -->
+                        <div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-headline-sm text-headline-sm uppercase tracking-tight">System Events
+                                </h3>
+                                <button class="text-label-technical text-primary font-bold hover:underline">VIEW
+                                    LOGS</button>
+                            </div>
+                            <div class="space-y-4">
+                                <div
+                                    class="flex items-center justify-between p-4 border border-outline-variant hover:border-primary transition-colors cursor-pointer">
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="w-10 h-10 flex items-center justify-center bg-secondary-container rounded-full">
+                                            <span
+                                                class="material-symbols-outlined text-on-secondary-container">inventory_2</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-body-md text-body-md font-semibold">New Product Listing:
+                                                Carbon Bike S7</p>
+                                            <p class="font-label-technical text-[11px] text-on-surface-variant">Seller:
+                                                user_9932 • Serial: #CB-2024-X</p>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="font-label-technical text-label-technical text-on-surface-variant">02:14
+                                        PM</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-4 border border-outline-variant hover:border-primary transition-colors cursor-pointer">
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="w-10 h-10 flex items-center justify-center bg-surface-container-highest rounded-full">
+                                            <span
+                                                class="material-symbols-outlined text-primary">account_balance_wallet</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-body-md text-body-md font-semibold">Payment Reconciled: Order
+                                                #8271</p>
+                                            <p class="font-label-technical text-[11px] text-on-surface-variant">Amount:
+                                                €4,200.00 • Commission: €630.00</p>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="font-label-technical text-label-technical text-on-surface-variant">01:50
+                                        PM</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-4 border border-outline-variant bg-error-container text-on-error-container hover:border-error transition-colors cursor-pointer">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 flex items-center justify-center bg-error rounded-full">
+                                            <span class="material-symbols-outlined text-on-error">report</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-body-md text-body-md font-bold">Dispute Alert: Condition
+                                                Mismatch</p>
+                                            <p class="font-label-technical text-[11px] opacity-80">Buyer claim for Order
+                                                #9102 • Inspection Ref: #INS-44</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-label-technical text-label-technical font-bold">12:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: Settings & Quick View -->
+                    <div class="space-y-stack-md">
+                        <!-- Commission Management -->
+                        <div class="bg-primary text-on-primary p-8 rounded-lg">
+                            <h3 class="font-headline-sm text-headline-sm text-secondary-fixed mb-4">Commission Logic
+                            </h3>
+                            <p class="font-body-md text-body-md opacity-80 mb-6">Adjust the global percentage taken from
+                                every verified transaction.</p>
+                            <div class="flex items-center gap-4 mb-8">
+                                <div class="text-5xl font-black font-headline-md">15<span
+                                        class="text-2xl text-secondary-fixed">%</span></div>
+                                <div class="flex flex-col gap-1">
+                                    <button
+                                        class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors">expand_less</button>
+                                    <button
+                                        class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors">expand_more</button>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full py-4 bg-secondary-fixed text-on-secondary-fixed font-cta text-cta uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all">
+                                Update Global Rate
+                            </button>
+                        </div>
+                        <!-- User Management Table -->
+                        <div
+                            class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg overflow-hidden">
+                            <h3 class="font-headline-sm text-headline-sm mb-6">User Monitor</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+                                            <img alt="User" class="w-full h-full object-cover"
+                                                data-alt="Portrait of a professional athlete in high-end cycling gear, looking directly at the camera with intense focus. The background is a stark white studio with high-contrast lighting that highlights technical fabric textures and sharp facial features. Elite sporting vibe with premium monochromatic aesthetic."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1L6IRRfhSdmZUZo1rjI3HapHzJM1DWtc4OhAwUz0XIK0MudmY7pmwAvQQt42sRJoZ2PpZV-0Xw-hUymTeN0ECEV6nhkbbARnSZZPOnyKghLlt6UbMZ__hpyghUeVaKVeNSYwn1qatTk631uPocc_FMQRQEdD1lAvf1KKAWydwNS0HDcPWB2x8myf0FIndFoV2cW-YdTCOZogzTepKAGJ8tmWf6Xc5MyEpVTO6P1Q_CUW-oZ3lfGg5H-heeh6FKLuh1htlMM-3Y4Y" />
+                                        </div>
+                                        <span class="font-label-technical text-label-technical">Marco Rossi</span>
+                                    </div>
+                                    <span
+                                        class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase">Verified</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+                                            <img alt="User" class="w-full h-full object-cover"
+                                                data-alt="Corporate headshot of a middle-aged female professional with a sharp, clean aesthetic. The lighting is soft but directed, creating a premium professional feel. Her attire is minimalist and elegant, fitting the luxury marketplace's admin atmosphere. Background is a neutral textured wall."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLFqgYrrb8GrHCz-Q-lQEYn_lBBulRhEg4YccGc59l4lDe0nNK1iEDDXMKo5MI_c1B7ADFayczuuR_HQHdf0DGmbfYj1cc0jHYVmMXmnarTslGXshJ1ENBGVdhpkWGC5kPVmDU1elDMaF3zJA04p8rBaQXVeY5QBX4fDgVDiCp8t-MwcItK0kOy7cNZLLxukJ1vkj06Cd7kq4XA2dmANowVW3rKcLbWqtkMnzceBMEvJWp4o60_5o1xqxW7cYGuufWFhJbhQIU0s0" />
+                                        </div>
+                                        <span class="font-label-technical text-label-technical">Sarah Jenkins</span>
+                                    </div>
+                                    <span
+                                        class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded uppercase">Pending</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+                                            <img alt="User" class="w-full h-full object-cover"
+                                                data-alt="Symmetric portrait of a young male professional in a high-tech athletic company setting. High-key lighting emphasizes clarity and precision. The aesthetic is clean and modern, following the premium technical theme of Mercado Sport. Professionalism and trust are conveyed through sharp focus and minimalist composition."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6vy83anomRwhmjIeuGeMI0YRlNwsIpCo5N8Oxlwr1yp12FUo9RzYcg4YUvP9RIfrH9tMciFyLWsdNW5ECP0yW9BbjhDRnCudEP0rRqIT54pAbiWeMUkPaL50vTTTTTCxHh-zvipK0yZ9ieNXvgcJnOZd_7caKrrFHuEHGFqpMryWtG73x6aM1LeAPreEbfl6iZS40SLy6ia71m6wMRCATOwEr1NS5oTwyr8cerQhuZ68Sl-aEinkKsmJjkwUPZX8R4Ejova2pErk" />
+                                        </div>
+                                        <span class="font-label-technical text-label-technical">David Miller</span>
+                                    </div>
+                                    <span
+                                        class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase">Suspended</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+                                            <img alt="User" class="w-full h-full object-cover"
+                                                data-alt="High-fidelity portrait of a professional outdoor athlete in premium gear. Natural light with high contrast emphasizes technical details of the clothing and an active, elite lifestyle. The background is a blurred mountain landscape under bright daylight, maintaining the luxury sport marketplace identity."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBrsdmGAnIPZOjEADDcB5jChuH9y_pnJC6dtiB1Q_sBbuwRn1SJLuFCjaAhXUQt_1IVQIEQPocsz8dLQadgjJEVPYyOh6CykDC3cwZR3ZcXCqLaTzpooA1UPWKTaB4_1iUTvnq194E1WBOw9jfbQZ49B0E8DLf9zO1p-HN_XxpVucIy2cihbphSOtSJw7DhPrJOx9Ds170RKIAmjz1yXk6AWhXeoMmww7kOiBq-oxKtvtZQTgklhCLxBFVNZuiYbjtX3m1sB6QA14" />
+                                        </div>
+                                        <span class="font-label-technical text-label-technical">Elena Vargas</span>
+                                    </div>
+                                    <span
+                                        class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded uppercase">Verified</span>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full mt-6 py-3 border border-primary text-primary font-cta text-cta uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">
+                                Manage Directory
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer Component integration logic -->
+                <footer
+                    class="flex flex-col md:flex-row justify-between items-center w-full py-stack-lg gap-gutter border-t-4 border-secondary dark:border-secondary-fixed mt-12">
+                    <div class="space-y-2">
+                        <p class="font-headline-sm text-headline-sm font-black text-primary dark:text-on-tertiary">
+                            MERCADO SPORT</p>
+                        <p
+                            class="font-label-technical text-label-technical text-on-surface-variant uppercase tracking-widest">
+                            © 2024 MERCADO SPORT. PRECISIÓN EN ALTO RENDIMIENTO.</p>
+                    </div>
+                    <div class="flex gap-6">
+                        <a class="font-label-technical text-label-technical text-on-primary-container hover:text-primary transition-colors"
+                            href="#">Certificación</a>
+                        <a class="font-label-technical text-label-technical text-on-primary-container hover:text-primary transition-colors"
+                            href="#">Términos</a>
+                        <a class="font-label-technical text-label-technical text-on-primary-container hover:text-primary transition-colors"
+                            href="#">Ayuda</a>
+                        <a class="font-label-technical text-label-technical text-on-primary-container hover:text-primary transition-colors"
+                            href="#">Privacidad</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <!-- Micro-interaction Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate bar chart on load
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const targetHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = targetHeight;
+                }, 300);
+            });
+
+            // Smooth scaling for buttons
+            const buttons = document.querySelectorAll('button, a');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+                btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+                btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#c7ef00",
+                        "secondary": "#536600",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c6c6cc",
+                        "tertiary-container": "#191c22",
+                        "surface-container": "#edeef0",
+                        "primary": "#000000",
+                        "on-primary-container": "#838389",
+                        "surface-bright": "#f8f9fb",
+                        "primary-fixed": "#e2e2e8",
+                        "surface-container-low": "#f3f4f6",
+                        "on-secondary-container": "#576a00",
+                        "tertiary-fixed": "#e1e2ea",
+                        "secondary-fixed": "#caf300",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "outline": "#76777b",
+                        "on-tertiary-container": "#81848b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-variant": "#e1e2e4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#191c22",
+                        "on-primary-fixed-variant": "#45474b",
+                        "tertiary": "#000000",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#1a1c20",
+                        "surface-container-high": "#e7e8ea",
+                        "primary-container": "#1a1c20",
+                        "surface-tint": "#5d5e63",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c6c6cb",
+                        "surface-dim": "#d9dadc",
+                        "background": "#f8f9fb",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#171e00",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e1e2e4",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#45474b",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#b0d500",
+                        "surface": "#f8f9fb",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "4px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-technical": ["JetBrains Mono"],
+                        "display-lg": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fb;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c6c6cb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen overflow-hidden">
+    <!-- SideNavBar (The Anchor) -->
+    <aside
+        class="flex flex-col h-full p-4 gap-stack-md bg-surface-container-low dark:bg-tertiary-container h-screen w-64 border-r border-outline-variant dark:border-outline shrink-0">
+        <div class="mb-stack-lg">
+            <h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-tertiary-fixed">ELITE PANEL
+            </h1>
+            <p class="font-label-technical text-label-technical text-on-surface-variant">Vendedor Certificado</p>
+        </div>
+        <nav class="flex flex-col gap-base flex-grow">
+            <!-- Dashboard -->
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-technical text-label-technical">Dashboard</span>
+            </a>
+            <!-- Equipamiento -->
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">sports_kabaddi</span>
+                <span class="font-label-technical text-label-technical">Equipamiento</span>
+            </a>
+            <!-- Pedidos -->
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">package_2</span>
+                <span class="font-label-technical text-label-technical">Pedidos</span>
+            </a>
+            <!-- Inspecciones -->
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">verified</span>
+                <span class="font-label-technical text-label-technical">Inspecciones</span>
+            </a>
+            <!-- Disputes (ACTIVE STATE LOGIC) -->
+            <a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-bold rounded-lg translate-x-0 active:translate-x-1 transition-transform"
+                href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">gavel</span>
+                <span class="font-label-technical text-label-technical uppercase">Disputes</span>
+            </a>
+            <!-- Ajustes -->
+            <a class="mt-auto flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant transition-all rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined">settings_applications</span>
+                <span class="font-label-technical text-label-technical">Ajustes</span>
+            </a>
+        </nav>
+        <div class="mt-stack-lg pt-stack-md border-t border-outline-variant">
+            <button
+                class="w-full bg-primary text-on-primary font-cta text-cta uppercase py-4 rounded-lg tracking-widest hover:bg-opacity-90 active:scale-95 transition-all">
+                Publicar Equipo
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main class="flex-grow flex flex-col h-screen overflow-hidden bg-background">
+        <!-- Header / Metrics Bar -->
+        <header
+            class="h-20 border-b border-outline-variant bg-white flex items-center justify-between px-margin-desktop shrink-0">
+            <div>
+                <h2 class="font-headline-sm text-headline-sm uppercase text-primary">Dispute Management</h2>
+                <p class="font-label-technical text-label-technical text-on-surface-variant">Resolución de Conflictos
+                    Técnicos</p>
+            </div>
+            <div class="flex gap-gutter">
+                <div class="flex flex-col items-end">
+                    <span class="font-label-technical text-[10px] uppercase text-outline">Avg Resolution Time</span>
+                    <span class="font-headline-sm text-headline-sm text-primary">4.2 <small
+                            class="text-sm font-normal">hrs</small></span>
+                </div>
+                <div class="w-px h-10 bg-outline-variant"></div>
+                <div class="flex flex-col items-end">
+                    <span class="font-label-technical text-[10px] uppercase text-outline">Global Dispute Rate</span>
+                    <span class="font-headline-sm text-headline-sm text-secondary-container bg-primary px-2">0.8%</span>
+                </div>
+            </div>
+        </header>
+        <!-- Dynamic Grid Content -->
+        <section class="flex-grow overflow-hidden flex">
+            <!-- 1. Dispute Queue -->
+            <div class="w-[380px] border-r border-outline-variant flex flex-col bg-surface-container-low">
+                <div class="p-4 border-b border-outline-variant bg-white flex justify-between items-center">
+                    <span class="font-label-technical font-bold text-primary">ACTIVE QUEUE (12)</span>
+                    <span class="material-symbols-outlined text-outline cursor-pointer">filter_list</span>
+                </div>
+                <div class="flex-grow overflow-y-auto custom-scrollbar">
+                    <!-- High Urgency Item -->
+                    <div
+                        class="p-stack-md border-b border-outline-variant bg-white hover:bg-surface-container transition-colors cursor-pointer border-l-4 border-error">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-error text-white text-[10px] px-1 font-bold uppercase">Urgency: High</span>
+                            <span class="font-label-technical text-xs text-outline">#DS-9821</span>
+                        </div>
+                        <h4 class="font-headline-sm text-sm uppercase mb-1">Pinarello Dogma F12 - Structural Crack</h4>
+                        <div class="flex justify-between items-center">
+                            <p class="font-label-technical text-[11px] text-on-surface-variant">Buyer: @marco_sprnt</p>
+                            <span class="text-[11px] font-bold text-primary">$12,400 USD</span>
+                        </div>
+                    </div>
+                    <!-- Medium Urgency Item -->
+                    <div
+                        class="p-stack-md border-b border-outline-variant bg-secondary-container/10 hover:bg-surface-container transition-colors cursor-pointer border-l-4 border-secondary-container">
+                        <div class="flex justify-between items-start mb-2">
+                            <span
+                                class="bg-secondary-container text-primary text-[10px] px-1 font-bold uppercase">Urgency:
+                                Med</span>
+                            <span class="font-label-technical text-xs text-outline">#DS-9834</span>
+                        </div>
+                        <h4 class="font-headline-sm text-sm uppercase mb-1">Cervélo P5X - Missing Spacers</h4>
+                        <div class="flex justify-between items-center">
+                            <p class="font-label-technical text-[11px] text-on-surface-variant">Buyer: @tri_pro_ana</p>
+                            <span class="text-[11px] font-bold text-primary">$9,200 USD</span>
+                        </div>
+                    </div>
+                    <!-- Low Urgency Item -->
+                    <div
+                        class="p-stack-md border-b border-outline-variant bg-white hover:bg-surface-container transition-colors cursor-pointer border-l-4 border-outline">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-outline text-white text-[10px] px-1 font-bold uppercase">Urgency: Low</span>
+                            <span class="font-label-technical text-xs text-outline">#DS-9855</span>
+                        </div>
+                        <h4 class="font-headline-sm text-sm uppercase mb-1">Garmin Tacx Neo 2T - Noise</h4>
+                        <div class="flex justify-between items-center">
+                            <p class="font-label-technical text-[11px] text-on-surface-variant">Buyer: @indoor_king</p>
+                            <span class="text-[11px] font-bold text-primary">$1,100 USD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 2. Dispute Detail View -->
+            <div class="flex-grow flex flex-col bg-white">
+                <!-- Case Header -->
+                <div class="p-stack-lg border-b border-outline-variant grid grid-cols-3 gap-gutter">
+                    <div class="col-span-2">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-primary text-white font-label-technical text-xs px-2 py-0.5">OPEN
+                                DISPUTE</span>
+                            <span class="text-outline font-label-technical text-xs">Started Oct 24, 2024</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md uppercase text-primary">Pinarello Dogma F12 -
+                            Damage Non-Disclosed</h3>
+                        <p class="font-body-md text-on-surface-variant mt-2 max-w-2xl">The buyer claims a hairline crack
+                            on the drive-side chainstay was not listed in the "Excellent" condition description. The
+                            seller disputes this, claiming it happened during shipping.</p>
+                    </div>
+                    <div class="bg-surface-container-low border border-outline-variant p-4">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="material-symbols-outlined text-secondary"
+                                style="font-variation-settings: 'FILL' 1;">verified</span>
+                            <span class="font-label-technical text-xs font-bold uppercase">Technical Report #882</span>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[11px]">
+                                <span class="text-outline">Report Status:</span>
+                                <span class="text-primary font-bold">COMPLETED</span>
+                            </div>
+                            <div class="flex justify-between text-[11px]">
+                                <span class="text-outline">Inspector:</span>
+                                <span class="text-primary font-bold">EliteTech_04</span>
+                            </div>
+                            <div class="flex justify-between text-[11px]">
+                                <span class="text-outline">Verdict:</span>
+                                <span class="text-error font-bold">STRESS DAMAGE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chat and Media Area -->
+                <div class="flex-grow flex overflow-hidden">
+                    <!-- Chat (Buyer vs Seller) -->
+                    <div
+                        class="flex-grow flex flex-col p-stack-md bg-surface-container-lowest overflow-y-auto custom-scrollbar">
+                        <div class="flex flex-col gap-4">
+                            <!-- Buyer Msg -->
+                            <div class="flex flex-col items-start max-w-[80%]">
+                                <span class="font-label-technical text-[10px] text-outline mb-1">BUYER:
+                                    @marco_sprnt</span>
+                                <div class="bg-surface-container-high p-3 rounded-lg border border-outline-variant">
+                                    <p class="text-body-md text-sm">I just unboxed the frame and noticed this
+                                        immediately. This is not "Mint" condition. The crack is clearly structural.</p>
+                                </div>
+                            </div>
+                            <!-- Seller Msg -->
+                            <div class="flex flex-col items-end self-end max-w-[80%]">
+                                <span class="font-label-technical text-[10px] text-outline mb-1 text-right">SELLER:
+                                    @velo_boutique</span>
+                                <div class="bg-primary text-on-primary p-3 rounded-lg">
+                                    <p class="text-body-md text-sm">That bike was flawless when I packed it. I used the
+                                        Mercado Sport premium packing kit. This must be the courier's fault.</p>
+                                </div>
+                            </div>
+                            <!-- Buyer Msg -->
+                            <div class="flex flex-col items-start max-w-[80%]">
+                                <span class="font-label-technical text-[10px] text-outline mb-1">BUYER:
+                                    @marco_sprnt</span>
+                                <div class="bg-surface-container-high p-3 rounded-lg border border-outline-variant">
+                                    <p class="text-body-md text-sm">The box is perfectly fine, not a single dent on the
+                                        cardboard. This was pre-existing.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Evidence / Images Side -->
+                    <div class="w-[400px] border-l border-outline-variant flex flex-col p-stack-md bg-white">
+                        <h5
+                            class="font-label-technical font-bold text-xs uppercase mb-4 tracking-widest border-b border-primary pb-2">
+                            Equipment Evidence</h5>
+                        <div class="grid grid-cols-2 gap-base mb-stack-md">
+                            <img class="aspect-square object-cover border border-outline-variant"
+                                data-alt="Close-up macro shot of a hairline crack in a matte black carbon fiber bicycle frame. The lighting is harsh to emphasize the texture of the damage, set against a sterile, high-end professional workshop background with cold blue and white tones."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGUJqa7r3wv6vncVTLGtGLt_Btnooo92pHMrQddyh7TlS_9dsGnX_FJ2X-k-OFmEIKFpVMHdy_DYX3mwQgXBqsQ1b_y_PBQz3OMnqxRQQlYooEe8Zt5eYCe-83c3DLAwTspfL1khVCgE-bQsEvrFYDR2YWIf3pxZ5yGhnqtH06sMMOaNZ3e6U-Jn4IsbOWddk67XyY_mCbZU9-khcQOcLMNELklQgpC8x5NzMcYcz_UiizD9lqBPhZA9-g902DGZ9kpZ4AdIvd7I4" />
+                            <img class="aspect-square object-cover border border-outline-variant"
+                                data-alt="A premium carbon fiber road bike in a professional shipping crate, partially unwrapped. The environment is a minimalist luxury showroom with bright, even studio lighting that highlights the glossy finish of the bike and the high-end technical components."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbBUJ5sLeqJrXmuUIWNySKOy5aZ5q_AFosb5z7IK-u4zwqCLYN1UhaCl1gh9StrnhNP4a_Id1KJbe505rNZRKX7uJaUDWIDm7wOL2lmnr1M6yJUyjOcZMy2tQY6s1rRKvJT1UHgADw51pbSbIKNM3F8lQc9U3B2Uq_0TVuelwuDPSIaMF623tgDkPqL3i6v2ozTq4tQZNP4yl3hey2AEGFpODKfQ_d28yVDzoxm_cC_cX3nWNpVQITp2yvbOL3IufUmuLVxAD0rEk" />
+                        </div>
+                        <h5 class="font-label-technical font-bold text-xs uppercase mb-2 tracking-widest">Inspection Log
+                        </h5>
+                        <div
+                            class="bg-surface-container-low p-3 font-label-technical text-[11px] space-y-2 border border-outline-variant">
+                            <div class="flex gap-2">
+                                <span class="text-outline">10:45</span>
+                                <span class="text-primary font-bold">[AUTO]</span>
+                                <span class="text-on-surface-variant">Escrow funds locked.</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="text-outline">11:12</span>
+                                <span class="text-primary font-bold">[TECH]</span>
+                                <span class="text-on-surface-variant">Images cross-referenced with pre-shipment scans.
+                                    Discrepancy detected in chainstay area.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 3. Resolution Actions -->
+                <div
+                    class="h-24 border-t border-outline-variant bg-surface-container-low px-margin-desktop flex items-center justify-between shrink-0">
+                    <div class="flex gap-stack-md">
+                        <button
+                            class="bg-primary text-on-primary font-cta text-[14px] px-8 py-3 rounded uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all">
+                            Refund Buyer
+                        </button>
+                        <button
+                            class="bg-white border border-primary text-primary font-cta text-[14px] px-8 py-3 rounded uppercase tracking-wider hover:bg-surface-container-high active:scale-95 transition-all">
+                            Release to Seller
+                        </button>
+                    </div>
+                    <button
+                        class="flex items-center gap-2 text-error font-label-technical text-xs uppercase font-bold hover:bg-error-container p-2 rounded transition-colors">
+                        <span class="material-symbols-outlined">report</span>
+                        Escalate to Senior Admin
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Footer (Shared Component) -->
+        <footer
+            class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-stack-md gap-gutter bg-primary dark:bg-tertiary border-t-4 border-secondary dark:border-secondary-fixed shrink-0">
+            <div class="font-headline-sm text-lg font-black text-on-primary dark:text-on-tertiary">MERCADO SPORT</div>
+            <p
+                class="font-label-technical text-xs text-on-primary-container dark:text-on-tertiary-container uppercase tracking-tighter">
+                © 2024 MERCADO SPORT. PRECISIÓN EN ALTO RENDIMIENTO.</p>
+            <div class="flex gap-stack-md">
+                <a class="font-label-technical text-[11px] text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Ayuda</a>
+                <a class="font-label-technical text-[11px] text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Términos</a>
+                <a class="font-label-technical text-[11px] text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Privacidad</a>
+            </div>
+        </footer>
+    </main>
+    <script>
+        // Micro-interactions for the Queue items
+        document.querySelectorAll('.dispute-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Placeholder for logic to swap case details
+                console.log('Switching case...');
+            });
+        });
+    </script>
+</body>
+
+</html>

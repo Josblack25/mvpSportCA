@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MERCADO SPORT | Elite Panel</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind Config Verbatim -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#1a1c20",
+                        "secondary": "#536600",
+                        "primary": "#000000",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#191c22",
+                        "primary-fixed": "#e2e2e8",
+                        "primary-container": "#1a1c20",
+                        "on-secondary-fixed": "#171e00",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f0f1f3",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9dadc",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-surface-variant": "#45474b",
+                        "surface-container-high": "#e7e8ea",
+                        "secondary-fixed": "#caf300",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#576a00",
+                        "on-tertiary-fixed": "#191c22",
+                        "on-tertiary-container": "#81848b",
+                        "surface": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "tertiary": "#000000",
+                        "surface-tint": "#5d5e63",
+                        "on-primary-fixed-variant": "#45474b",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f6",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#c7ef00",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c6c6cb",
+                        "outline": "#76777b",
+                        "on-surface": "#191c1e",
+                        "surface-container": "#edeef0",
+                        "background": "#f8f9fb",
+                        "tertiary-fixed": "#e1e2ea",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "surface-variant": "#e1e2e4",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "secondary-fixed-dim": "#b0d500",
+                        "inverse-primary": "#c6c6cc",
+                        "on-primary-container": "#838389",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-lg": "32px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "stack-sm": "4px",
+                        "margin-desktop": "48px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Archivo Narrow"],
+                        "label-technical": ["JetBrains Mono"],
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "cta": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .scroller-hidden::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased">
+    <!-- TopNavBar -->
+    <header
+        class="bg-surface-container-lowest dark:bg-primary-container border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50">
+        <div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+            <div
+                class="font-headline-sm text-headline-sm font-black tracking-tighter text-primary dark:text-on-primary-fixed uppercase">
+                MERCADO SPORT
+            </div>
+            <nav class="hidden lg:flex gap-gutter items-center">
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Ciclismo</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Golf</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Outdoor</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Raquetas</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Náutica</a>
+            </nav>
+            <div class="flex items-center gap-stack-md">
+                <button class="scale-100 active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined text-primary">shopping_cart</span>
+                </button>
+                <button class="scale-100 active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined text-primary">account_circle</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="flex pt-16">
+        <!-- SideNavBar -->
+        <aside
+            class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 bg-surface-container-low dark:bg-tertiary-container border-r border-outline-variant dark:border-outline p-4 gap-stack-md fixed">
+            <div class="pb-stack-lg">
+                <div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-tertiary-fixed mb-1">
+                    ELITE PANEL</div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+                    <span class="font-label-technical text-label-technical text-on-tertiary-container">Vendedor
+                        Certificado</span>
+                </div>
+            </div>
+            <nav class="flex flex-col gap-1">
+                <!-- Dashboard Active Item -->
+                <a class="bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-bold rounded-lg flex items-center gap-stack-md p-3 translate-x-0 active:translate-x-1 transition-transform"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-technical text-label-technical">Dashboard</span>
+                </a>
+                <a class="text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant flex items-center gap-stack-md p-3 transition-all rounded-lg"
+                    href="#">
+                    <span class="material-symbols-outlined">sports_kabaddi</span>
+                    <span class="font-label-technical text-label-technical">Equipamiento</span>
+                </a>
+                <a class="text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant flex items-center gap-stack-md p-3 transition-all rounded-lg"
+                    href="#">
+                    <span class="material-symbols-outlined">package_2</span>
+                    <span class="font-label-technical text-label-technical">Pedidos</span>
+                </a>
+                <a class="text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant flex items-center gap-stack-md p-3 transition-all rounded-lg"
+                    href="#">
+                    <span class="material-symbols-outlined">verified</span>
+                    <span class="font-label-technical text-label-technical">Inspecciones</span>
+                </a>
+                <a class="text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-on-tertiary-fixed-variant flex items-center gap-stack-md p-3 transition-all rounded-lg"
+                    href="#">
+                    <span class="material-symbols-outlined">settings_applications</span>
+                    <span class="font-label-technical text-label-technical">Ajustes</span>
+                </a>
+            </nav>
+            <div class="mt-auto">
+                <button
+                    class="w-full bg-primary text-on-primary font-cta text-cta py-4 px-2 uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 hover:bg-secondary transition-colors">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                    Publicar Equipo
+                </button>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 md:ml-64 p-margin-mobile md:p-stack-lg max-w-container-max mx-auto">
+            <header class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 class="font-display-lg text-display-lg text-primary uppercase">Elite Dashboard</h1>
+                    <p class="font-body-md text-on-surface-variant">Gestión de activos de alto rendimiento y control de
+                        custodia.</p>
+                </div>
+                <div class="flex items-center gap-stack-md">
+                    <div class="p-4 bg-surface-container border border-outline-variant flex flex-col items-center">
+                        <span
+                            class="font-label-technical text-label-technical uppercase text-on-surface-variant">Ventas</span>
+                        <span class="font-headline-sm text-headline-sm text-primary">142</span>
+                    </div>
+                    <div class="p-4 bg-secondary-container border border-secondary flex flex-col items-center">
+                        <span
+                            class="font-label-technical text-label-technical uppercase text-on-secondary-container">Éxito</span>
+                        <span class="font-headline-sm text-headline-sm text-on-secondary-container">100%</span>
+                    </div>
+                </div>
+            </header>
+            <!-- Reputación Widget -->
+            <section class="mb-stack-lg">
+                <div
+                    class="bg-primary text-on-primary p-gutter flex flex-col md:flex-row items-center gap-gutter relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-10 pointer-events-none translate-x-1/4">
+                        <span class="material-symbols-outlined text-[200px]"
+                            style="font-variation-settings: 'FILL' 1;">verified</span>
+                    </div>
+                    <div class="z-10 bg-secondary-container p-4 rounded-lg">
+                        <span class="material-symbols-outlined text-secondary text-5xl"
+                            style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                    </div>
+                    <div class="z-10 flex-1">
+                        <div
+                            class="font-label-technical text-label-technical text-secondary-fixed mb-1 uppercase tracking-widest">
+                            Estado Premium</div>
+                        <h2 class="font-headline-md text-headline-md text-on-primary mb-2">Vendedor Certificado Pro</h2>
+                        <p class="font-body-md text-on-primary-container max-w-xl">Tu perfil cumple con los estándares
+                            técnicos más exigentes de la plataforma. Tu reputación es <span
+                                class="text-secondary-fixed font-bold">Excelente</span>.</p>
+                    </div>
+                    <div class="z-10 grid grid-cols-2 gap-stack-md w-full md:w-auto">
+                        <div class="bg-tertiary-container p-4 border border-outline flex flex-col">
+                            <span class="font-label-technical text-label-technical text-on-tertiary-container">TIEMPO
+                                RESPUESTA</span>
+                            <span class="font-headline-sm text-headline-sm text-on-tertiary">~2 HRS</span>
+                        </div>
+                        <div class="bg-tertiary-container p-4 border border-outline flex flex-col">
+                            <span
+                                class="font-label-technical text-label-technical text-on-tertiary-container">DEVOLUCIONES</span>
+                            <span class="font-headline-sm text-headline-sm text-on-tertiary">0.0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+                <!-- Mis Productos (Table Section) -->
+                <section class="lg:col-span-2 space-y-stack-md">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline-sm text-headline-sm text-primary uppercase">Mis Productos</h3>
+                        <a class="font-label-technical text-label-technical text-secondary hover:underline" href="#">Ver
+                            Inventario Completo</a>
+                    </div>
+                    <div class="bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                        <div class="overflow-x-auto scroller-hidden">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-surface-container-low border-b border-outline-variant">
+                                    <tr>
+                                        <th
+                                            class="p-4 font-label-technical text-label-technical text-on-surface-variant">
+                                            EQUIPO</th>
+                                        <th
+                                            class="p-4 font-label-technical text-label-technical text-on-surface-variant">
+                                            CERTIFICACIÓN</th>
+                                        <th
+                                            class="p-4 font-label-technical text-label-technical text-on-surface-variant">
+                                            PRECIO</th>
+                                        <th
+                                            class="p-4 font-label-technical text-label-technical text-on-surface-variant">
+                                            ACCIÓN</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-body-md">
+                                    <tr class="border-b border-outline-variant hover:bg-surface transition-colors">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-12 h-12 bg-surface-container overflow-hidden border border-outline-variant">
+                                                    <img class="w-full h-full object-cover"
+                                                        data-alt="A professional, high-end photography of a matte black specialized road bike against a clinical, neutral gray studio background. The lighting is sharp and technical, highlighting the carbon fiber textures and precision components. This is a clean, luxury retail presentation that evokes high performance and professional engineering quality."
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1I6LVMknldN2D8xarlJw4EFy8XCluH-0gUODQz3vxJ2vi4Psmr923Q14919xgV0E2ia_25aNILWTmux9zap78jh4lHePHC3K_gqOnQ23ztXRIva7qKbaYGjy_tdOp85QIeC2YShRscG4YBdbplWjn-QEpOTXGLfEBjHzhO9x_JnXw6Dk97GZ-svMjHih6N6aO3Kpmkcexl9cxVu89LArdUr1nT2AWin6bE7gMeUjx79xUPa1ySzPDJ4XDnt8aFZ-5kV41FcEBMHU" />
+                                                </div>
+                                                <div>
+                                                    <div class="font-bold text-primary">S-Works Tarmac SL8</div>
+                                                    <div class="text-xs text-on-surface-variant">Serial: MS-RT-9821
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4">
+                                            <span
+                                                class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase rounded">Publicado</span>
+                                        </td>
+                                        <td class="p-4 font-label-technical">$245,000 MXN</td>
+                                        <td class="p-4">
+                                            <button class="p-2 hover:bg-surface-container-high rounded"><span
+                                                    class="material-symbols-outlined">more_vert</span></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-outline-variant hover:bg-surface transition-colors">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-12 h-12 bg-surface-container overflow-hidden border border-outline-variant">
+                                                    <img class="w-full h-full object-cover"
+                                                        data-alt="Close up photography of high-performance bicycle gears and a derailleur. The lighting is focused and dramatic, capturing the metallic sheen of the precision-engineered parts. The background is softly blurred to emphasize the mechanical detail and technical excellence of the high-end equipment."
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5IS5AomYHjNOvepK64P9_omOcsKrUs7V6jT6cbXLsu-MtLHNrHxuKBkszVvl1pNbuld28SZ0U_WYuPuF4_mfEWms_bfRT_m8YQgEfN6hnY5d9p0B5vYKipmAwpykFU_0fzZFFceOHGgJtmbD_51wpgsgk42T21JtOcGKf4ISiCYyKbdYKCqVn5DfnXXwtgB6BgVNso3TGX3aPiugkkiy7fUZFmE9AT6v6_94lfbZjoYPsS_7s9Qgg9E16vrvlpq8uzH5dKmSmSIw" />
+                                                </div>
+                                                <div>
+                                                    <div class="font-bold text-primary">Specialized Roubaix</div>
+                                                    <div class="text-xs text-on-surface-variant">Serial: MS-RT-2234
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4">
+                                            <span
+                                                class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase rounded">En
+                                                Inspección</span>
+                                        </td>
+                                        <td class="p-4 font-label-technical">$182,000 MXN</td>
+                                        <td class="p-4">
+                                            <button class="p-2 hover:bg-surface-container-high rounded"><span
+                                                    class="material-symbols-outlined">more_vert</span></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-outline-variant hover:bg-surface transition-colors">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                <div
+                                                    class="w-12 h-12 bg-surface-container overflow-hidden border border-outline-variant">
+                                                    <img class="w-full h-full object-cover"
+                                                        data-alt="A premium carbon fiber tennis racket displayed on a minimalist concrete pedestal in a modern gallery environment. Bright, even studio lighting eliminates harsh shadows and showcases the sleek, aerodynamic design. The overall aesthetic is one of clinical precision and high-end luxury sports equipment."
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFVp_HlpZwrakchDbO7EYJD_Vcp2CeNPkXJSfiIBzKQAHcJfmgNvbjGlf52HogyipyKN8v1nrPr_vXYRHJrmyqAvgSsWZ6yc-dIwcbCMMB7u2FfNAlYLCaqElPmnf6Qfm-C_wjLLXDHh1p2h49joMdPr1VZs0ar82zuPbFYaonAUB5z5ZSSoQXtfN8DLaYXUCWOYMJGYu7Md2ISYHbVdl4BkDZmLk_vZ-2iqYaoNeK5KSAgaAcaO4EA77gj-2TYjRo3l-gz3JUSV8" />
+                                                </div>
+                                                <div>
+                                                    <div class="font-bold text-primary">Wilson Pro Staff RF97</div>
+                                                    <div class="text-xs text-on-surface-variant">Serial: MS-RQ-0012
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4">
+                                            <span
+                                                class="px-2 py-1 bg-primary text-on-primary text-[10px] font-bold uppercase rounded">Vendido</span>
+                                        </td>
+                                        <td class="p-4 font-label-technical">$12,500 MXN</td>
+                                        <td class="p-4">
+                                            <button class="p-2 hover:bg-surface-container-high rounded"><span
+                                                    class="material-symbols-outlined">more_vert</span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Escrow Visualization -->
+                    <div class="pt-stack-md">
+                        <h3 class="font-headline-sm text-headline-sm text-primary uppercase mb-4">Flujo de Operación
+                            (Escrow)</h3>
+                        <div class="bg-surface-container-low border border-outline-variant p-gutter">
+                            <div class="flex items-center justify-between mb-gutter">
+                                <div>
+                                    <span
+                                        class="font-label-technical text-label-technical text-on-surface-variant">TRANSACCIÓN
+                                        ID: </span>
+                                    <span
+                                        class="font-label-technical text-label-technical font-bold text-primary">#MS-88921-TX</span>
+                                </div>
+                                <span
+                                    class="font-label-technical text-label-technical text-secondary font-bold">ACTIVO</span>
+                            </div>
+                            <!-- Visual Progress Tracker -->
+                            <div class="relative py-4">
+                                <div class="absolute h-0.5 w-full bg-outline-variant top-1/2 -translate-y-1/2"></div>
+                                <div class="absolute h-0.5 w-2/3 bg-secondary top-1/2 -translate-y-1/2 transition-all">
+                                </div>
+                                <div class="relative flex justify-between">
+                                    <div class="flex flex-col items-center gap-2">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center z-10">
+                                            <span class="material-symbols-outlined text-sm"
+                                                style="font-variation-settings: 'FILL' 1;">payments</span>
+                                        </div>
+                                        <span
+                                            class="font-label-technical text-[10px] uppercase text-center max-w-[80px] text-primary font-bold">Pago
+                                            Recibido</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center z-10">
+                                            <span class="material-symbols-outlined text-sm"
+                                                style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+                                        </div>
+                                        <span
+                                            class="font-label-technical text-[10px] uppercase text-center max-w-[80px] text-primary font-bold">Enviado
+                                            MS</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center z-10 animate-pulse">
+                                            <span class="material-symbols-outlined text-sm"
+                                                style="font-variation-settings: 'FILL' 1;">biotech</span>
+                                        </div>
+                                        <span
+                                            class="font-label-technical text-[10px] uppercase text-center max-w-[80px] text-secondary font-bold">En
+                                            Inspección</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-2">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-outline-variant text-on-surface-variant flex items-center justify-center z-10">
+                                            <span class="material-symbols-outlined text-sm">person_pin_circle</span>
+                                        </div>
+                                        <span
+                                            class="font-label-technical text-[10px] uppercase text-center max-w-[80px] text-on-surface-variant">Enviado
+                                            Comprador</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-stack-md pt-stack-md border-t border-outline-variant flex justify-between items-center">
+                                <p class="font-label-technical text-label-technical text-on-surface-variant">Estado
+                                    Actual: El equipo está siendo validado por nuestros expertos en el laboratorio
+                                    central.</p>
+                                <button
+                                    class="bg-primary text-on-primary font-cta text-cta px-4 py-2 uppercase tracking-widest text-[12px]">Ver
+                                    Detalles</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Pagos Section (Side) -->
+                <aside class="space-y-stack-md">
+                    <h3 class="font-headline-sm text-headline-sm text-primary uppercase">Estado Financiero</h3>
+                    <div class="bg-surface-container-lowest border border-outline-variant p-6 space-y-gutter">
+                        <div>
+                            <div
+                                class="font-label-technical text-label-technical text-on-surface-variant uppercase mb-2">
+                                Saldo Liberado</div>
+                            <div class="font-display-lg-mobile text-display-lg-mobile text-primary">$42,300.00 <span
+                                    class="text-headline-sm">MXN</span></div>
+                            <button
+                                class="w-full mt-4 bg-secondary text-on-secondary font-cta text-cta py-3 uppercase tracking-widest hover:bg-on-secondary-fixed-variant transition-colors">Solicitar
+                                Retiro</button>
+                        </div>
+                        <div class="pt-gutter border-t border-outline-variant space-y-stack-md">
+                            <div class="flex justify-between items-center">
+                                <span
+                                    class="font-label-technical text-label-technical text-on-surface-variant uppercase">En
+                                    Custodia</span>
+                                <span
+                                    class="font-label-technical text-label-technical text-primary font-bold">$182,000.00</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span
+                                    class="font-label-technical text-label-technical text-on-surface-variant uppercase">Próximo
+                                    Depósito</span>
+                                <span
+                                    class="font-label-technical text-label-technical text-on-secondary-container bg-secondary-container px-2">24
+                                    OCT</span>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-high p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span
+                                    class="material-symbols-outlined text-on-surface-variant text-lg">account_balance</span>
+                                <span
+                                    class="font-label-technical text-label-technical text-on-surface-variant uppercase">Cuenta
+                                    SPEI</span>
+                            </div>
+                            <div class="font-label-technical text-label-technical text-primary">BANORTE •••• 9921</div>
+                        </div>
+                    </div>
+                    <div class="bg-tertiary-container text-on-tertiary p-6 border border-outline relative">
+                        <div class="font-label-technical text-label-technical text-secondary-fixed uppercase mb-4">
+                            Soporte Concierge</div>
+                        <p class="font-body-md text-on-tertiary-container mb-4">¿Tienes dudas sobre una inspección
+                            técnica o un proceso de envío?</p>
+                        <button
+                            class="flex items-center gap-2 font-cta text-cta uppercase tracking-widest hover:text-secondary-fixed transition-colors">
+                            Contactar Asesor
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+    <!-- Footer -->
+    <footer
+        class="bg-primary dark:bg-tertiary border-t-4 border-secondary dark:border-secondary-fixed mt-stack-lg w-full relative z-10">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-stack-lg gap-gutter max-w-container-max mx-auto">
+            <div class="font-headline-sm text-headline-sm font-black text-on-primary dark:text-on-tertiary uppercase">
+                MERCADO SPORT
+            </div>
+            <div class="flex flex-wrap justify-center gap-gutter">
+                <a class="font-label-technical text-label-technical text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Certificación</a>
+                <a class="font-label-technical text-label-technical text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Términos</a>
+                <a class="font-label-technical text-label-technical text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Ayuda</a>
+                <a class="font-label-technical text-label-technical text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Contacto</a>
+                <a class="font-label-technical text-label-technical text-on-primary-container dark:text-on-tertiary-container hover:text-on-primary transition-colors"
+                    href="#">Privacidad</a>
+            </div>
+            <div
+                class="font-label-technical text-label-technical text-on-primary-container text-center md:text-right uppercase">
+                © 2024 MERCADO SPORT. PRECISIÓN EN ALTO RENDIMIENTO.
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.cursor = 'pointer';
+            });
+        });
+
+        // Add active state logic: Dashboard is selected
+        // This is handled via the fixed classes in the SideNavBar as requested by the shared component logic
+    </script>
+</body>
+
+</html>

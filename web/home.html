@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MERCADO SPORT | Elite Technical Marketplace</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .text-shadow-hard {
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#000000",
+                        "surface": "#f8f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "on-tertiary-fixed-variant": "#44474d",
+                        "tertiary-fixed": "#e1e2ea",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "surface-dim": "#d9dadc",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#171e00",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fb",
+                        "inverse-primary": "#c6c6cc",
+                        "tertiary-fixed-dim": "#c4c6ce",
+                        "on-tertiary-container": "#81848b",
+                        "surface-bright": "#f8f9fb",
+                        "outline": "#76777b",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#c7ef00",
+                        "outline-variant": "#c6c6cb",
+                        "primary": "#000000",
+                        "primary-container": "#1a1c20",
+                        "on-primary-fixed": "#1a1c20",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e2e2e8",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f3",
+                        "secondary-fixed": "#caf300",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#576a00",
+                        "secondary-fixed-dim": "#b0d500",
+                        "on-primary-container": "#838389",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-variant": "#e1e2e4",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container": "#edeef0",
+                        "on-primary-fixed-variant": "#45474b",
+                        "on-surface-variant": "#45474b",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-tertiary-fixed": "#191c22",
+                        "surface-tint": "#5d5e63",
+                        "on-primary": "#ffffff",
+                        "secondary": "#536600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "stack-lg": "32px",
+                        "stack-sm": "4px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Archivo Narrow"],
+                        "headline-sm": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "label-technical": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "cta": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-technical": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "cta": ["16px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface-container-lowest sticky top-0 z-50 border-b border-outline-variant">
+        <div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+            <!-- Brand Logo -->
+            <a class="font-headline-sm text-headline-sm font-black tracking-tighter text-primary" href="#">MERCADO
+                SPORT</a>
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="font-cta text-cta uppercase tracking-widest text-primary border-b-2 border-secondary transition-colors duration-200"
+                    href="#">Ciclismo</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Golf</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Outdoor</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Raquetas</a>
+                <a class="font-cta text-cta uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors duration-200"
+                    href="#">Náutica</a>
+            </nav>
+            <!-- Actions -->
+            <div class="flex items-center gap-6">
+                <button
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-transform active:scale-95">shopping_cart</button>
+                <button
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-transform active:scale-95">account_circle</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative w-full h-[870px] bg-primary-container overflow-hidden flex items-center">
+            <div class="absolute inset-0 opacity-80">
+                <img class="w-full h-full object-cover"
+                    data-alt="A high-performance professional road bicycle positioned in a minimalist, high-contrast studio setting with dramatic side lighting. The scene features a clean monochromatic palette with subtle architectural shadows, emphasizing the sleek carbon fiber textures and precision engineering of the gear. The atmosphere is elite, technical, and premium, reflecting a high-end sports marketplace aesthetic."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMUXGlZ64UXaSTQ3CqNE7oyd6e46gQyVfOW7v8CczD9q90Kb_bBwBsfB4BHJY5CQQ-ARwvZPu5vbA4IQxUmdhm2YJgmD3YJZd9xd6_ttiMv2dcKx8dLmr9YaMSjaSKLC0lKy3nb5TQ3UE_47z9INeMz1gErhLkxydI2oULFJgIp0q4Agil6pZT5o5_XiwYGvDAWjjpSIR_lPN-9wEJ-BBOY4_MAILUC2sHq5nkxRfSbgi2aIDubZHLICXXHY7VNBCun6laCWq6puU" />
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+            <div class="relative w-full max-w-container-max mx-auto px-margin-desktop z-10">
+                <div class="max-w-2xl">
+                    <span
+                        class="font-label-technical text-label-technical text-secondary-fixed mb-4 block uppercase tracking-[0.2em]">Rendimiento
+                        Certificado</span>
+                    <h1 class="font-display-lg text-display-lg text-white mb-8 leading-tight">ELITE GEAR, CERTIFIED
+                        PERFORMANCE</h1>
+                    <div class="flex gap-4">
+                        <button
+                            class="bg-secondary-fixed text-on-secondary-fixed font-cta text-cta px-10 py-5 uppercase rounded-lg hover:bg-secondary-fixed-dim transition-all active:scale-95 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                            Explorar Catálogo
+                        </button>
+                        <button
+                            class="border border-white text-white font-cta text-cta px-10 py-5 uppercase rounded-lg hover:bg-white/10 transition-all active:scale-95">
+                            Vender Equipo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Trust Bar -->
+        <div class="bg-primary py-8 border-b border-outline-variant">
+            <div
+                class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-around gap-8 md:gap-4">
+                <div class="flex items-center gap-4 group">
+                    <span class="material-symbols-outlined text-secondary-fixed text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">verified</span>
+                    <span class="font-label-technical text-label-technical text-white uppercase tracking-widest">120+
+                        puntos de control</span>
+                </div>
+                <div class="flex items-center gap-4 group">
+                    <span class="material-symbols-outlined text-secondary-fixed text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    <span class="font-label-technical text-label-technical text-white uppercase tracking-widest">100%
+                        Autenticidad</span>
+                </div>
+                <div class="flex items-center gap-4 group">
+                    <span class="material-symbols-outlined text-secondary-fixed text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+                    <span
+                        class="font-label-technical text-label-technical text-white uppercase tracking-widest">Garantía
+                        Mercado</span>
+                </div>
+            </div>
+        </div>
+        <!-- Value Proposition Section -->
+        <section class="py-stack-lg bg-surface">
+            <div class="max-w-container-max mx-auto px-margin-desktop">
+                <div class="text-center mb-16">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-4">INGENIERÍA DE CONFIANZA</h2>
+                    <p class="text-on-surface-variant max-w-xl mx-auto">Nuestro proceso de certificación garantiza que
+                        cada pieza de equipo cumpla con los estándares más exigentes del deporte profesional.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-gutter">
+                    <div
+                        class="bg-surface-container-lowest p-8 border border-outline-variant relative overflow-hidden group">
+                        <div
+                            class="absolute -right-4 -top-4 font-display-lg text-[120px] text-surface opacity-5 transition-opacity group-hover:opacity-10 pointer-events-none">
+                            01</div>
+                        <span class="material-symbols-outlined text-secondary text-4xl mb-6">lock_reset</span>
+                        <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Compra Protegida</h3>
+                        <p class="text-on-surface-variant font-body-md">Fondos resguardados hasta que confirmes la
+                            recepción y el estado del equipo.</p>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest p-8 border border-outline-variant relative overflow-hidden group">
+                        <div
+                            class="absolute -right-4 -top-4 font-display-lg text-[120px] text-surface opacity-5 transition-opacity group-hover:opacity-10 pointer-events-none">
+                            02</div>
+                        <span class="material-symbols-outlined text-secondary text-4xl mb-6">biotech</span>
+                        <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Inspección Física</h3>
+                        <p class="text-on-surface-variant font-body-md">Nuestros técnicos expertos validan cada
+                            componente en nuestros laboratorios certificados.</p>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest p-8 border border-outline-variant relative overflow-hidden group">
+                        <div
+                            class="absolute -right-4 -top-4 font-display-lg text-[120px] text-surface opacity-5 transition-opacity group-hover:opacity-10 pointer-events-none">
+                            03</div>
+                        <span class="material-symbols-outlined text-secondary text-4xl mb-6">speed</span>
+                        <h3 class="font-headline-sm text-headline-sm text-primary mb-3">Entrega Segura</h3>
+                        <p class="text-on-surface-variant font-body-md">Logística especializada de guante blanco para
+                            equipos de alta precisión.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Grid -->
+        <section class="py-stack-lg bg-surface-container-low">
+            <div class="max-w-container-max mx-auto px-margin-desktop">
+                <div class="flex justify-between items-end mb-12">
+                    <h2 class="font-headline-md text-headline-md text-primary">CATEGORÍAS ELITE</h2>
+                    <a class="font-cta text-cta text-secondary border-b border-secondary pb-1 hover:text-secondary-fixed-dim transition-colors"
+                        href="#">Ver todas</a>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <!-- Category Tile -->
+                    <a class="group relative aspect-[3/4] overflow-hidden bg-primary" href="#">
+                        <img class="w-full h-full object-cover opacity-70 group-hover:scale-110 transition-transform duration-700"
+                            data-alt="A cinematic close-up of a high-end road bicycle wheel and drivetrain in a dark, moody studio. The metallic surfaces shimmer under controlled studio lighting with a focus on technical precision and speed. Deep blacks and sharp metallic highlights define the elite technical sports aesthetic."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrp-Ym06uMI9UveFeniHSZYDEne_UAwzO3SgKno1KIFqYUJ1nhAaGeyAWx6gOYEvKE7anZP3py53kkLffzpU5KSWsDDZpB9a1sBkSVqoG6YRr6O_u7uwnWNfE4svac5xkR9y8TmV8drthQActBFn3LYKCNz3clnkPSEd_Fj3i6WL2bQIHS8LNd5dFqz0hU_AkaweJfomm4zqGYfDxBXbK1IXkuf7vg22FALQQqTo9LcFKIS-DvkFCbIT2TprM28o9ddUtvhMuMxRk" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="font-cta text-cta text-white uppercase tracking-widest group-hover:text-secondary-fixed transition-colors">Ciclismo</span>
+                        </div>
+                    </a>
+                    <a class="group relative aspect-[3/4] overflow-hidden bg-primary" href="#">
+                        <img class="w-full h-full object-cover opacity-70 group-hover:scale-110 transition-transform duration-700"
+                            data-alt="A professional golf club head striking a ball on a pristine, sun-drenched green. The lighting is high-key and elegant, showcasing the polished chrome finish and refined design of high-end golf equipment. A luxurious and professional atmosphere with high contrast and elite technical details."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9seCBC-Xq9cP7lLzVhn8m6h8dbw_fOHkiHVX_cXOgy8u1luXbNE6_KwO3_a-5lVOMykj1STy6y0RcX_LG50xF33jOFDDVdt7KArYNbxUd5fMiVlyEk0jfGtYrz_SqlbeaDipU6KTCFTzKgClWTLho7VnvK7Mcafl9pMDNhWDE_4dbY2mln_uRlCjj9m2bkdphOkMOBVK0Sre5KNaR--JG62CZIRSse1Li5SXFxC5VzLxQ2MbVNbG3Ll0AAVnS4fW0LbwaInNbsCA" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="font-cta text-cta text-white uppercase tracking-widest group-hover:text-secondary-fixed transition-colors">Golf</span>
+                        </div>
+                    </a>
+                    <a class="group relative aspect-[3/4] overflow-hidden bg-primary" href="#">
+                        <img class="w-full h-full object-cover opacity-70 group-hover:scale-110 transition-transform duration-700"
+                            data-alt="High-performance technical mountaineering gear arranged on a rugged rock surface. The lighting is crisp and natural, highlighting the textures of nylon, carbon fiber, and aluminum. The scene exudes an atmosphere of professional outdoor adventure and reliability in extreme conditions."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtcDANx-lTRZGuiRaQiCWXStj3wVp3SqBwQpmekmX0IrSUXTwwKZEaaC1Jq9aeUeF-hE0cbdAwlx5VrNFGB6cYa4VvyiV4mZIm8fBSq2zaGs5WIAqJed8tS0rzupEzoV-nUrn8FjA77U-kYqIw1i-tdEI6lzebdbFNjyG4bRWbXWs13rCpa2ZPiN-q7nq1irPVOReUAtwtcmqrTy7_zRWHxwDHp0HeEGAnMez7C_CHMTWT_iTxrW-2vWV0ROVLGzihqC4r6LLiWMs" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="font-cta text-cta text-white uppercase tracking-widest group-hover:text-secondary-fixed transition-colors">Outdoor</span>
+                        </div>
+                    </a>
+                    <a class="group relative aspect-[3/4] overflow-hidden bg-primary" href="#">
+                        <img class="w-full h-full object-cover opacity-70 group-hover:scale-110 transition-transform duration-700"
+                            data-alt="A premium tennis racquet strings and frame shown in extreme close-up. The lighting is studio-quality, emphasizing the tension of the strings and the matte finish of the high-tech composite frame. Sharp focus and technical precision are the central themes of this professional sports gear image."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaN79BW_hunPXTYgz-oleY0ZZqdyrHwHTezow-KiIIHqZB18l-6L5pXelfOHx3x1XoKjiIEicvBalij2_vBmq1vMg1m11k55C29cIzZuAcEvWxzZChis155unBJl6HDYLskQsSLGjuAMnf_kHFHzmgLxRONYjwaISJhmbmBPJJ1vwX5fBcZxMX2Ony8zKlHLMtVxPRq4tTbthJ5EV_rCPXgehPzGat3q0wMbJ77biyQJqvatjZq6SkjeSZYMOcb0Zgv4o8BLsybMg" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="font-cta text-cta text-white uppercase tracking-widest group-hover:text-secondary-fixed transition-colors">Raquetas</span>
+                        </div>
+                    </a>
+                    <a class="group relative aspect-[3/4] overflow-hidden bg-primary" href="#">
+                        <img class="w-full h-full object-cover opacity-70 group-hover:scale-110 transition-transform duration-700"
+                            data-alt="High-end sailing equipment and yacht details against a background of sparkling deep blue ocean water. The lighting is bright and airy, with silver metallic fittings reflecting the sun. A sense of luxury, maritime precision, and high-performance engineering on the open sea."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDparDs2YCrJcBiWbM6EijKvTj06E_npYG88Hxjg0ZxiijWYWFTVpuWlvKYAeuT4vlc1dJ1AKgTR_4w4IUdj5-SUtpkIVn1O2AIY68_8CWvnLi6acyUiWIxQo8FIWUJe6TqfZhevcRFbLJszfIiEWobSmGShS7Ne8CuFMyQT2jNrfk8Fw4ox9lc3D6Z-YelLNm7sNmXzZVyTVnZG_IHes7KQpRM5ePupAXfnUfFyXCMp9v5ee8V-iVwIXgAABdGzLHdM21aLrkuTNo" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="font-cta text-cta text-white uppercase tracking-widest group-hover:text-secondary-fixed transition-colors">Náutica</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Products -->
+        <section class="py-stack-lg">
+            <div class="max-w-container-max mx-auto px-margin-desktop">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+                    <div>
+                        <span
+                            class="font-label-technical text-label-technical text-secondary uppercase tracking-[0.2em] block mb-2">Selección
+                            Expertos</span>
+                        <h2 class="font-headline-md text-headline-md text-primary">DESTACADOS CERTIFICADOS</h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                    <!-- Product Card -->
+                    <div
+                        class="bg-white border border-outline-variant p-4 group hover:border-primary transition-colors cursor-pointer">
+                        <div
+                            class="relative aspect-square mb-4 bg-surface flex items-center justify-center overflow-hidden">
+                            <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A premium specialized mountain bike frame in a minimalist white studio. High-key lighting highlights the sharp geometry and technical carbon fiber weave. Pristine, high-fidelity professional equipment shot with a clean gallery feel and expert technical precision."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz80fxGF-wIljQpvBwXUJ2Eihr6LuYMCRdBnFjf_lDUNXqpLhhStsKr7DhjjaDEc3KQ3FRh1X0UlOSnOdBJYO27Ase7HxMqdz06jBNyOd6SU_IB0YVslJtT2eHiifulesavOtErvqNltmmyqP2kjrovQKGawsA-UNvePMgxqAyzjZYhAvARiQKCpOMyb34P-5Nufvt4CNhrSesTdvyABBL7jr2kAqqw9W4Ex7JyTDgt3d5PzeE5Awy2WDQc3XoA42urlx7FQpyKE0" />
+                            <div
+                                class="absolute top-2 left-2 bg-primary text-white font-label-technical text-[10px] px-2 py-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px] text-secondary-fixed"
+                                    style="font-variation-settings: 'FILL' 1;">verified</span>
+                                INSPECCIONADO
+                            </div>
+                        </div>
+                        <span
+                            class="font-label-technical text-label-technical text-on-surface-variant uppercase">Specialized</span>
+                        <h4 class="font-headline-sm text-[18px] text-primary mb-2 truncate">S-Works Tarmac SL7</h4>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display-lg text-headline-sm text-primary">€8.450</span>
+                            <div class="bg-surface-container-highest px-2 py-1">
+                                <span class="font-label-technical text-[11px] text-primary uppercase">Estado:
+                                    Mint</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-1 bg-surface-container mb-4">
+                            <div class="h-full bg-secondary-fixed w-[95%]"></div>
+                        </div>
+                        <button
+                            class="w-full py-3 bg-primary text-white font-cta text-cta uppercase hover:bg-on-surface transition-colors">Añadir
+                            al Carrito</button>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div
+                        class="bg-white border border-outline-variant p-4 group hover:border-primary transition-colors cursor-pointer">
+                        <div
+                            class="relative aspect-square mb-4 bg-surface flex items-center justify-center overflow-hidden">
+                            <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A set of luxury professional golf irons arranged on a dark carbon fiber surface. The metallic surfaces have a brushed finish that catches sharp, focused studio lighting. The aesthetic is industrial, expensive, and technical, reflecting high-performance certification standards."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGWPqtppqjcr93tN8wMlxgn3ZGZ-8XzEcdie_XQMPK0edSRxnLipNDreP86XxsRlm4ln5deGySB00q_Lmhi4WWEZCDnkq7tIeYBhDB8OzAS1hdluMQvV327jl6bmf71pMTW5UsgDebCb3XMJtaISam9dNmzCH2_1KW3S6nHghdhfE6HS3-_J-1YR2gucevJnPGAXI62FwPJj_khkSU8sW_DqgtlKbImmTJVO-3eDrbP6MGUsjFe0-7J-o6vlLlwsccX6PbczoJxPk" />
+                            <div
+                                class="absolute top-2 left-2 bg-primary text-white font-label-technical text-[10px] px-2 py-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px] text-secondary-fixed"
+                                    style="font-variation-settings: 'FILL' 1;">verified</span>
+                                INSPECCIONADO
+                            </div>
+                        </div>
+                        <span
+                            class="font-label-technical text-label-technical text-on-surface-variant uppercase">Titleist</span>
+                        <h4 class="font-headline-sm text-[18px] text-primary mb-2 truncate">T100 Iron Set 4-PW</h4>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display-lg text-headline-sm text-primary">€1.120</span>
+                            <div class="bg-surface-container-highest px-2 py-1">
+                                <span class="font-label-technical text-[11px] text-primary uppercase">Estado:
+                                    Excellent</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-1 bg-surface-container mb-4">
+                            <div class="h-full bg-secondary-fixed w-[80%]"></div>
+                        </div>
+                        <button
+                            class="w-full py-3 bg-primary text-white font-cta text-cta uppercase hover:bg-on-surface transition-colors">Añadir
+                            al Carrito</button>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div
+                        class="bg-white border border-outline-variant p-4 group hover:border-primary transition-colors cursor-pointer">
+                        <div
+                            class="relative aspect-square mb-4 bg-surface flex items-center justify-center overflow-hidden">
+                            <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Professional high-altitude climbing boots with technical details like Gore-Tex membranes and reinforced soles. Captured in a minimalist mountain studio setting with sharp, cool lighting. The image emphasizes rugged durability and high-performance engineering for elite technical sports."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZqbV_HHir77ovAKbOMXi_JlpXgkO4Nbd2wQhjkgBn0mtIUiu5Ctu1TlM8spvbf2E7Clv6k8FaT-u7EjscndA5wABo-yWaULo-H8FXrrNcowYtzOP0k7ft1X6DOdQJ53G0u2HwSkr-lOciQdN9If2qTCUT6yzunklv9MkfJzw9PTt2l9-v2twWbbZhDjYdzXj2YtE-TLLE0UGSBLBNmJUPHinZwH6wMYGiZUdecIdeKabVIZW2LNObxBWWNlWPfcp47EMLqGXdf2E" />
+                            <div
+                                class="absolute top-2 left-2 bg-primary text-white font-label-technical text-[10px] px-2 py-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px] text-secondary-fixed"
+                                    style="font-variation-settings: 'FILL' 1;">verified</span>
+                                INSPECCIONADO
+                            </div>
+                        </div>
+                        <span class="font-label-technical text-label-technical text-on-surface-variant uppercase">La
+                            Sportiva</span>
+                        <h4 class="font-headline-sm text-[18px] text-primary mb-2 truncate">G5 Evo High Altitude</h4>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display-lg text-headline-sm text-primary">€650</span>
+                            <div class="bg-surface-container-highest px-2 py-1">
+                                <span class="font-label-technical text-[11px] text-primary uppercase">Estado:
+                                    Mint</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-1 bg-surface-container mb-4">
+                            <div class="h-full bg-secondary-fixed w-[98%]"></div>
+                        </div>
+                        <button
+                            class="w-full py-3 bg-primary text-white font-cta text-cta uppercase hover:bg-on-surface transition-colors">Añadir
+                            al Carrito</button>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div
+                        class="bg-white border border-outline-variant p-4 group hover:border-primary transition-colors cursor-pointer">
+                        <div
+                            class="relative aspect-square mb-4 bg-surface flex items-center justify-center overflow-hidden">
+                            <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A high-performance luxury tennis racquet displayed against a stark, high-contrast studio background. Minimalist lighting highlights the frame's aerodynamic curves and technical composite texture. The shot reflects a premium gallery aesthetic, focusing on precision and elite performance."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3NawOrlsInMe245uugcEbcOtRhPcjOFMNMlFPettzW-NyvF1xVRMK1rrA9KW-ToCJzVmnw1qrHhnQOLc-kEX9K1wYJQxgEAMyKx85sZDvv8DfL1LxyRlxs3JBII23EltFA_OxduOOU_gosD6WFwbC11-WUVSaZdVlFbt2-jZ5EtBy5cyEt7b_cPh8CTdCTwCspM3P20J_Z09DpWcNCvtgFmr22FGRBag4_6lbe3ovnt-HfvTe2RmK4sfEUqqMOURY65-S8KyCX_s" />
+                            <div
+                                class="absolute top-2 left-2 bg-primary text-white font-label-technical text-[10px] px-2 py-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px] text-secondary-fixed"
+                                    style="font-variation-settings: 'FILL' 1;">verified</span>
+                                INSPECCIONADO
+                            </div>
+                        </div>
+                        <span
+                            class="font-label-technical text-label-technical text-on-surface-variant uppercase">Wilson</span>
+                        <h4 class="font-headline-sm text-[18px] text-primary mb-2 truncate">Pro Staff RF97 V13</h4>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display-lg text-headline-sm text-primary">€280</span>
+                            <div class="bg-surface-container-highest px-2 py-1">
+                                <span class="font-label-technical text-[11px] text-primary uppercase">Estado:
+                                    Good</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-1 bg-surface-container mb-4">
+                            <div class="h-full bg-secondary-fixed w-[65%]"></div>
+                        </div>
+                        <button
+                            class="w-full py-3 bg-primary text-white font-cta text-cta uppercase hover:bg-on-surface transition-colors">Añadir
+                            al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Technical Certification Banner -->
+        <section class="bg-primary py-24 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="grid grid-cols-12 h-full">
+                    <div class="col-span-1 border-r border-white"></div>
+                    <div class="col-span-1 border-r border-white"></div>
+                    <div class="col-span-1 border-r border-white"></div>
+                    <div class="col-span-1 border-r border-white"></div>
+                    <div class="col-span-1 border-r border-white"></div>
+                    <div class="col-span-1 border-r border-white"></div>
+                </div>
+            </div>
+            <div class="max-w-container-max mx-auto px-margin-desktop relative z-10 text-center">
+                <span class="material-symbols-outlined text-secondary-fixed text-6xl mb-8"
+                    style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                <h2 class="font-display-lg text-display-lg text-white mb-6 uppercase tracking-tight">Precisión en cada
+                    fibra.</h2>
+                <p class="text-on-primary-container font-body-lg max-w-2xl mx-auto mb-10">Nuestro laboratorio técnico
+                    utiliza escaneo 3D y pruebas de fatiga para asegurar que el equipo rinde como el primer día.</p>
+                <button
+                    class="bg-white text-primary font-cta text-cta px-12 py-4 uppercase rounded-sm hover:bg-secondary-fixed transition-all">Saber
+                    más sobre la certificación</button>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-primary border-t-4 border-secondary">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-stack-lg gap-gutter max-w-container-max mx-auto">
+            <div class="flex flex-col gap-4 items-center md:items-start">
+                <span class="font-headline-sm text-headline-sm font-black text-on-primary">MERCADO SPORT</span>
+                <p class="font-label-technical text-label-technical text-on-primary-container">PRECISIÓN EN ALTO
+                    RENDIMIENTO.</p>
+            </div>
+            <nav class="flex gap-8">
+                <a class="font-body-md text-body-md text-on-primary-container hover:text-on-primary transition-colors"
+                    href="#">Certificación</a>
+                <a class="font-body-md text-body-md text-on-primary-container hover:text-on-primary transition-colors"
+                    href="#">Términos</a>
+                <a class="font-body-md text-body-md text-on-primary-container hover:text-on-primary transition-colors"
+                    href="#">Ayuda</a>
+                <a class="font-body-md text-body-md text-on-primary-container hover:text-on-primary transition-colors"
+                    href="#">Privacidad</a>
+            </nav>
+            <div class="text-right">
+                <p class="font-label-technical text-label-technical text-on-primary-container">© 2024 MERCADO SPORT</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Micro-interactions and effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const productCards = document.querySelectorAll('.group');
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    // Slight vibration effect or subtle lift
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
